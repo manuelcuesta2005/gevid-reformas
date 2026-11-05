@@ -1,0 +1,17 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ContainerServices from "../../components/ContainerServices.astro";
+import ServiceDetail from "../../components/ServiceDetail.astro";
+import { servicios } from "../../data/services";
+---
+
+<Layout>
+  <main class="bg-[#1c1c1c] text-white">
+    <ContainerServices />
+    <section class="mx-auto max-w-7xl px-6 sm:px-8">
+    {servicios.map((s, i) => (
+        <ServiceDetail servicio={s} invertido={i % 2 === 1} />
+    ))}
+    </section>
+  </main>
+</Layout>

@@ -51,9 +51,9 @@ const servicios: Servicio[] = [
     <!-- Tarjetas -->
     <div class="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-3">
       {servicios.map((s) => (
-        <article class="flex flex-col border border-white/10 bg-white/[0.04]">
+        <article class="flex flex-col border border-white/10 bg-white/4">
           {s.imagen && (
-            <Image src={s.imagen} alt={s.titulo} class="aspect-[16/10] w-full object-cover" />
+            <Image src={s.imagen} alt={s.titulo} class="aspect-16/10 w-full object-cover" />
           )}
 
           <div class="flex flex-1 flex-col gap-3 p-6 sm:p-8">

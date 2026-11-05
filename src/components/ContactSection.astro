@@ -1,12 +1,5 @@
 ---
-import FormContact from "./FormContact.astro"; // ajusta la ruta a tu proyecto
-
-// Sustituye estos datos por los reales
-const contacto = {
-  telefono: { texto: "Pendiente de completar", href: "" },
-  email: { texto: "Pendiente de completar", href: "" },
-  ubicacion: "Pendiente de completar",
-};
+import FormContact from "./FormContact.astro";
 ---
 
 <section id="contacto" class="w-full bg-[#1c1c1c] px-6 py-16 text-white sm:px-8 md:py-24">
@@ -24,34 +17,10 @@ const contacto = {
         Solicita tu presupuesto directamente, sin registrarte en ningún área de clientes.
       </p>
 
-      <a href="#solicitar-presupuesto" class="mt-6 inline-block text-sm font-medium text-[#EF5F17] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+      <a href="https://api.whatsapp.com/send?phone=+34613817150" class="mt-6 inline-block text-sm font-medium text-[#EF5F17] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
         Contactar con Gevid ↗
       </a>
-
-      <dl class="mt-10 grid gap-3 text-sm">
-        <div class="flex flex-wrap gap-x-3">
-          <dt class="w-24 text-white/50">Teléfono</dt>
-          <dd>
-            {contacto.telefono.href
-              ? <a href={contacto.telefono.href} class="hover:text-[#EF5F17]">{contacto.telefono.texto}</a>
-              : contacto.telefono.texto}
-          </dd>
-        </div>
-        <div class="flex flex-wrap gap-x-3">
-          <dt class="w-24 text-white/50">Correo</dt>
-          <dd>
-            {contacto.email.href
-              ? <a href={contacto.email.href} class="hover:text-[#EF5F17]">{contacto.email.texto}</a>
-              : contacto.email.texto}
-          </dd>
-        </div>
-        <div class="flex flex-wrap gap-x-3">
-          <dt class="w-24 text-white/50">Ubicación</dt>
-          <dd>{contacto.ubicacion}</dd>
-        </div>
-      </dl>
     </div>
-
     <!-- Formulario -->
     <FormContact />
   </div>
