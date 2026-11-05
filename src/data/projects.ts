@@ -1,3 +1,11 @@
+import type { ImageMetadata } from "astro";
+import reforma1 from "../assets/reforma1.jpeg";
+import reforma2 from "../assets/reforma2.jpeg";
+import rehabilitacion3 from "../assets/rehabilitacion3.jpeg";
+import rehabilitacion5 from "../assets/rehabilitacion5.jpeg";
+import andamios1 from "../assets/andamios1.jpeg";
+import andamios2 from "../assets/andamios2.jpeg";
+
 export type Categoria = "reformas" | "fachadas" | "andamios";
 
 export interface Proyecto {
@@ -9,7 +17,7 @@ export interface Proyecto {
   plazo: string;
   anio: number;
   alcance: string;
-  imagen: string;
+  imagen: ImageMetadata;
   alt: string;
 }
 
@@ -29,7 +37,7 @@ export const proyectos: Proyecto[] = [
     plazo: "9 semanas",
     anio: 2025,
     alcance: "Redistribución, acabados y carpintería exterior",
-    imagen: "src/assets/reforma1.jpeg",
+    imagen: reforma1,
     alt: "Interior reformado con grandes ventanales",
   },
   {
@@ -41,7 +49,7 @@ export const proyectos: Proyecto[] = [
     plazo: "14 semanas",
     anio: 2025,
     alcance: "Revestimiento y protección exterior",
-    imagen: "src/assets/rehabilitacion3.jpeg",
+    imagen: rehabilitacion3,
     alt: "Fachada de edificio rehabilitada",
   },
   {
@@ -53,7 +61,7 @@ export const proyectos: Proyecto[] = [
     plazo: "3 días de montaje",
     anio: 2024,
     alcance: "Estructura homologada y accesos",
-    imagen: "src/assets/andamios1.jpeg",
+    imagen: andamios1,
     alt: "Andamio instalado en fachada histórica",
   },
   {
@@ -65,7 +73,7 @@ export const proyectos: Proyecto[] = [
     plazo: "12 semanas",
     anio: 2025,
     alcance: "Espacios conectados y materiales cálidos",
-    imagen: "src/assets/reforma2.jpeg",
+    imagen: reforma2,
     alt: "Cocina abierta al salón con suelo de madera",
   },
   {
@@ -77,7 +85,7 @@ export const proyectos: Proyecto[] = [
     plazo: "8 semanas",
     anio: 2024,
     alcance: "Encuentros y acabados exteriores",
-    imagen: "src/assets/rehabilitacion5.jpeg",
+    imagen: rehabilitacion5,
     alt: "Detalle de fachada con carpintería oscura",
   },
   {
@@ -89,7 +97,7 @@ export const proyectos: Proyecto[] = [
     plazo: "4 días de montaje",
     anio: 2025,
     alcance: "Plataformas de trabajo y montaje",
-    imagen: "src/assets/andamios2.jpeg",
+    imagen: andamios2,
     alt: "Andamio multidireccional en obra de rehabilitación",
   },
 ];
