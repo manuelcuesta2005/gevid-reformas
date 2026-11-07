@@ -1,0 +1,341 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const empresa = {
+  razonSocial: "Gevid S.L.",
+  nombreComercial: "Gevid Reformas",
+  cif: "[CIF]",
+  domicilio: "C/ d'Iscle Soler, 46, Cornellà de Llobregat",
+  registro: "[Registro Mercantil de Barcelona, Tomo X, Folio X, Hoja B-XXXXX]",
+  email: "[correo@dominio.com]",
+  telefono: "[+34 000 000 000]",
+  dominio: "gevidreformas.com",
+};
+const actualizacion = "7 de noviembre de 2026";
+
+const secciones = [
+  { id: "aviso-legal", titulo: "Aviso legal" },
+  { id: "privacidad", titulo: "Política de privacidad" },
+  { id: "cookies", titulo: "Política de cookies" },
+  { id: "terminos", titulo: "Términos y condiciones" },
+];
+
+// Clases reutilizadas. Si tu tailwind.config / @theme ya define el naranja y los grises
+// de la marca, cambia los valores arbitrarios (#e8641b, #242424, #333...) por tus tokens.
+const section =
+  "scroll-mt-24 mb-14 border-b border-[#333] pb-14 last:mb-0 last:border-b-0 last:pb-0";
+const h2 = "mb-6 text-3xl font-normal text-[#e8641b]";
+const h3 = "mb-2 mt-8 text-lg font-medium";
+const p = "mb-4 max-w-[70ch] leading-7 text-[#cfcac3]";
+const a = "text-[#e8641b] underline-offset-4 hover:underline";
+const tableWrap = "my-5 overflow-x-auto border border-[#333]";
+const table = "w-full min-w-[560px] border-collapse bg-[#242424] text-[15px]";
+const th = "px-4 py-3 text-left align-top font-normal text-[#9a958e]";
+const td = "border-t border-[#333] px-4 py-3 text-left align-top leading-relaxed";
+const dl = "mt-5 border border-[#333] bg-[#242424]";
+const dlRow =
+  "grid gap-1 border-b border-[#333] px-5 py-3 last:border-b-0 sm:grid-cols-[11rem_1fr] sm:gap-4";
+---
+
+<Layout
+  title="Información legal | Gevid Reformas"
+  description="Aviso legal, política de privacidad, política de cookies y términos y condiciones de Gevid Reformas."
+>
+  <main class="bg-[#1c1c1c] text-[#e9e6e1]">
+    <div class="mx-auto max-w-275 px-6 pb-24 pt-16">
+      <header class="mb-10 border-b border-[#333] pb-8">
+        <h1 class="mb-2 text-[clamp(2rem,5vw,3.25rem)] font-light">Información legal</h1>
+        <p class="text-[#9a958e]">Última actualización: {actualizacion}</p>
+      </header>
+
+      <div class="grid items-start gap-8 md:grid-cols-[220px_minmax(0,1fr)] md:gap-14">
+        <nav class="md:sticky md:top-24" aria-label="Índice legal">
+          <ul class="flex flex-wrap gap-2 md:block md:gap-0 md:border-l md:border-[#333]">
+            {secciones.map((s) => (
+              <li>
+                <a
+                  href={`#${s.id}`}
+                  class="block border border-[#333] px-4 py-2 text-[#9a958e] transition-colors hover:text-[#e9e6e1] focus-visible:text-[#e9e6e1] focus-visible:outline-none md:-ml-px md:border-0 md:border-l-2 md:border-transparent md:py-2.5 md:hover:border-[#e8641b] md:focus-visible:border-[#e8641b]"
+                >
+                  {s.titulo}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <!-- AVISO LEGAL -->
+          <section id="aviso-legal" class={section}>
+            <h2 class={h2}>Aviso legal</h2>
+
+            <h3 class={h3}>1. Titular del sitio web</h3>
+            <p class={p}>
+              En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la
+              Información y de Comercio Electrónico (LSSI-CE), se informa de que el sitio web{" "}
+              <strong>{empresa.dominio}</strong> es titularidad de:
+            </p>
+            <dl class={dl}>
+              <div class={dlRow}><dt class="text-[#9a958e]">Razón social</dt><dd>{empresa.razonSocial}</dd></div>
+              <div class={dlRow}><dt class="text-[#9a958e]">Nombre comercial</dt><dd>{empresa.nombreComercial}</dd></div>
+              <div class={dlRow}><dt class="text-[#9a958e]">CIF</dt><dd>{empresa.cif}</dd></div>
+              <div class={dlRow}><dt class="text-[#9a958e]">Domicilio</dt><dd>{empresa.domicilio}</dd></div>
+              <div class={dlRow}><dt class="text-[#9a958e]">Inscripción</dt><dd>{empresa.registro}</dd></div>
+              <div class={dlRow}><dt class="text-[#9a958e]">Correo electrónico</dt><dd>{empresa.email}</dd></div>
+              <div class={dlRow}><dt class="text-[#9a958e]">Teléfono</dt><dd>{empresa.telefono}</dd></div>
+            </dl>
+
+            <h3 class={h3}>2. Objeto y aceptación</h3>
+            <p class={p}>
+              Este sitio presenta los servicios de reformas integrales, rehabilitación de fachadas y
+              montaje de andamios de {empresa.nombreComercial}. El acceso y uso del sitio atribuye la
+              condición de usuario e implica la aceptación de este aviso legal.
+            </p>
+
+            <h3 class={h3}>3. Propiedad intelectual e industrial</h3>
+            <p class={p}>
+              Los textos, diseños, logotipos, marcas, imágenes, código fuente y demás contenidos del
+              sitio son titularidad de {empresa.razonSocial} o de terceros que han autorizado su uso, y
+              están protegidos por la normativa de propiedad intelectual e industrial. Queda prohibida
+              su reproducción, distribución, comunicación pública o transformación sin autorización
+              expresa y por escrito.
+            </p>
+
+            <h3 class={h3}>4. Responsabilidad</h3>
+            <p class={p}>
+              Nos esforzamos por mantener la información actualizada y exacta, pero no garantizamos la
+              ausencia de errores ni la disponibilidad continuada del sitio. Las imágenes y fichas de
+              proyectos tienen carácter ilustrativo y no constituyen una oferta vinculante. No nos
+              hacemos responsables de los daños derivados de un uso indebido del sitio, de fallos
+              técnicos ajenos a nuestro control o de los contenidos de sitios de terceros enlazados.
+            </p>
+
+            <h3 class={h3}>5. Enlaces</h3>
+            <p class={p}>
+              Los enlaces a otros sitios se facilitan a título informativo. {empresa.nombreComercial} no
+              controla ni asume responsabilidad sobre sus contenidos ni sus políticas.
+            </p>
+
+            <h3 class={h3}>6. Legislación y jurisdicción</h3>
+            <p class={p}>
+              Este aviso se rige por la legislación española. Para cualquier controversia, las partes se
+              someten a los juzgados y tribunales de Barcelona, sin perjuicio del fuero que pudiera
+              corresponder a los usuarios que tengan la condición de consumidores.
+            </p>
+          </section>
+
+          <!-- PRIVACIDAD -->
+          <section id="privacidad" class={section}>
+            <h2 class={h2}>Política de privacidad</h2>
+            <p class={p}>
+              Tratamos tus datos conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018
+              (LOPDGDD).
+            </p>
+
+            <h3 class={h3}>1. Responsable del tratamiento</h3>
+            <p class={p}>
+              {empresa.razonSocial}, CIF {empresa.cif}, con domicilio en {empresa.domicilio}. Contacto
+              para asuntos de privacidad: {empresa.email}.
+            </p>
+
+            <h3 class={h3}>2. Qué datos tratamos, para qué y con qué base legal</h3>
+            <div class={tableWrap}>
+              <table class={table}>
+                <thead>
+                  <tr>
+                    <th class={th}>Finalidad</th>
+                    <th class={th}>Datos</th>
+                    <th class={th}>Base legal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class={td}>Atender consultas y solicitudes de presupuesto enviadas por el formulario, correo o teléfono</td>
+                    <td class={td}>Nombre, correo, teléfono, tipo de obra y contenido del mensaje</td>
+                    <td class={td}>Aplicación de medidas precontractuales a petición del interesado (art. 6.1.b RGPD) y consentimiento (art. 6.1.a)</td>
+                  </tr>
+                  <tr>
+                    <td class={td}>Gestionar y ejecutar los contratos de obra o servicios</td>
+                    <td class={td}>Datos identificativos, de contacto, dirección de la obra y facturación</td>
+                    <td class={td}>Ejecución del contrato (art. 6.1.b)</td>
+                  </tr>
+                  <tr>
+                    <td class={td}>Cumplir obligaciones fiscales, contables y de seguridad en obra</td>
+                    <td class={td}>Datos identificativos y de facturación</td>
+                    <td class={td}>Obligación legal (art. 6.1.c)</td>
+                  </tr>
+                  <tr>
+                    <td class={td}>Estadísticas de uso del sitio, solo si aceptas las cookies analíticas</td>
+                    <td class={td}>Datos de navegación seudonimizados</td>
+                    <td class={td}>Consentimiento (art. 6.1.a)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class={p}>
+              Los campos marcados como obligatorios en los formularios son necesarios para atender tu
+              solicitud. Si no los facilitas, no podremos responderte.
+            </p>
+
+            <h3 class={h3}>3. Plazo de conservación</h3>
+            <p class={p}>
+              Conservaremos tus datos mientras dure la relación y, después, durante los plazos legales
+              aplicables (por ejemplo, seis años para la documentación mercantil y cuatro años para la
+              fiscal). Las consultas sin contratación posterior se suprimen en un plazo máximo de
+              12 meses desde el último contacto, salvo que nos pidas antes su eliminación.
+            </p>
+
+            <h3 class={h3}>4. Destinatarios</h3>
+            <p class={p}>
+              No vendemos ni cedemos tus datos. Solo los comunicaremos a administraciones públicas
+              cuando la ley lo exija, y a proveedores que nos prestan servicios (alojamiento web,
+              correo electrónico, gestoría o asesoría) y que actúan como encargados del tratamiento
+              bajo contrato. Si algún proveedor trata datos fuera del Espacio Económico Europeo, se
+              hará con las garantías del RGPD, como cláusulas contractuales tipo.
+            </p>
+
+            <h3 class={h3}>5. Tus derechos</h3>
+            <p class={p}>
+              Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del
+              tratamiento y portabilidad, así como retirar tu consentimiento en cualquier momento,
+              escribiendo a {empresa.email} e indicando el derecho que ejerces y una copia de tu
+              documento identificativo. Responderemos en el plazo máximo de un mes.
+            </p>
+            <p class={p}>
+              Si consideras que no hemos tratado tus datos correctamente, puedes presentar una
+              reclamación ante la Agencia Española de Protección de Datos (<a
+                class={a}
+                href="https://www.aepd.es"
+                target="_blank"
+                rel="noopener noreferrer">aepd.es</a
+              >) o ante la Autoridad Catalana de Protección de Datos cuando proceda.
+            </p>
+
+            <h3 class={h3}>6. Seguridad y menores</h3>
+            <p class={p}>
+              Aplicamos medidas técnicas y organizativas razonables para proteger tus datos. Este sitio
+              no está dirigido a menores de 14 años y no recogemos conscientemente sus datos.
+            </p>
+          </section>
+
+          <!-- COOKIES -->
+          <section id="cookies" class={section}>
+            <h2 class={h2}>Política de cookies</h2>
+
+            <h3 class={h3}>1. Qué son las cookies</h3>
+            <p class={p}>
+              Las cookies son pequeños archivos que el sitio guarda en tu dispositivo para recordar
+              información sobre tu visita. Esta política cumple el artículo 22.2 de la LSSI-CE y la guía
+              de la Agencia Española de Protección de Datos.
+            </p>
+
+            <h3 class={h3}>2. Cookies que utilizamos</h3>
+            <div class={tableWrap}>
+              <table class={table}>
+                <thead>
+                  <tr>
+                    <th class={th}>Tipo</th>
+                    <th class={th}>Finalidad</th>
+                    <th class={th}>Duración</th>
+                    <th class={th}>Consentimiento</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class={td}>Técnicas / necesarias</td>
+                    <td class={td}>Funcionamiento básico del sitio y recordar tu elección sobre cookies</td>
+                    <td class={td}>Sesión o hasta 12 meses</td>
+                    <td class={td}>No necesario</td>
+                  </tr>
+                  <tr>
+                    <td class={td}>Analíticas <em>(solo si se activan)</em></td>
+                    <td class={td}>Medir visitas y uso del sitio de forma agregada. Proveedor: [indicar, p. ej. Google Analytics]</td>
+                    <td class={td}>[según proveedor]</td>
+                    <td class={td}>Necesario</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class={p}>
+              No utilizamos cookies publicitarias ni de perfilado. Las cookies que no sean estrictamente
+              necesarias solo se instalarán si las aceptas.
+            </p>
+
+            <h3 class={h3}>3. Cómo gestionar o desactivar las cookies</h3>
+            <p class={p}>
+              Puedes cambiar tu elección en cualquier momento desde el aviso de cookies del sitio, o
+              bloquearlas y eliminarlas desde la configuración de tu navegador (Chrome, Firefox, Safari,
+              Edge, Brave). Bloquear las cookies técnicas puede afectar al funcionamiento del sitio.
+            </p>
+
+            <h3 class={h3}>4. Cookies de terceros</h3>
+            <p class={p}>
+              Si incorporamos contenido de terceros (mapas, vídeos, redes sociales), estos pueden
+              instalar sus propias cookies. Consulta las políticas de cada proveedor para más detalle.
+            </p>
+          </section>
+
+          <!-- TÉRMINOS -->
+          <section id="terminos" class={section}>
+            <h2 class={h2}>Términos y condiciones</h2>
+
+            <h3 class={h3}>1. Uso del sitio</h3>
+            <p class={p}>
+              Te comprometes a usar el sitio de forma lícita y de buena fe, sin dañar su
+              funcionamiento, intentar acceder a áreas restringidas, introducir código malicioso ni
+              usar los contenidos con fines contrarios a la ley.
+            </p>
+
+            <h3 class={h3}>2. Información sobre servicios y proyectos</h3>
+            <p class={p}>
+              Las descripciones de servicios, superficies, plazos y referencias de proyectos
+              publicadas son <strong>orientativas e ilustrativas</strong>. Cada obra tiene condiciones
+              propias y los resultados pueden variar según el estado del inmueble, la normativa
+              aplicable y el alcance acordado. Las imágenes pueden no corresponder al proyecto
+              exacto que se contrate.
+            </p>
+
+            <h3 class={h3}>3. Presupuestos y contratación</h3>
+            <p class={p}>
+              Solicitar información o un presupuesto por este sitio no obliga a ninguna de las partes.
+              Los presupuestos se emiten por escrito, tienen la validez que en ellos se indique y
+              pueden requerir visita técnica previa. La contratación de cualquier obra o servicio se
+              formaliza en un contrato o presupuesto aceptado por escrito, que prevalece sobre la
+              información de este sitio y en el que se detallan alcance, precio, plazo de ejecución,
+              forma de pago y garantías.
+            </p>
+
+            <h3 class={h3}>4. Licencias, seguridad y garantías</h3>
+            <p class={p}>
+              Las obras se ejecutan conforme a la normativa vigente, incluidas las licencias o
+              comunicaciones municipales necesarias y la normativa de prevención de riesgos laborales.
+              Las garantías aplicables serán las legalmente exigibles y las que se pacten en el contrato.
+            </p>
+
+            <h3 class={h3}>5. Derechos de los consumidores</h3>
+            <p class={p}>
+              Si eres consumidor, te asisten los derechos reconocidos en el Real Decreto Legislativo
+              1/2007 (Ley General para la Defensa de los Consumidores y Usuarios) y la normativa
+              catalana aplicable, que no se ven limitados por estos términos. Disponemos de hojas de
+              reclamaciones a tu disposición. También puedes escribirnos a {empresa.email} para
+              resolver cualquier incidencia.
+            </p>
+
+            <h3 class={h3}>6. Modificaciones</h3>
+            <p class={p}>
+              Podemos actualizar este documento para adaptarlo a cambios legales o del servicio. La
+              versión vigente es la publicada en esta página, con su fecha de actualización.
+            </p>
+
+            <h3 class={h3}>7. Ley aplicable y jurisdicción</h3>
+            <p class={p}>
+              Estos términos se rigen por la legislación española. Las partes se someten a los
+              juzgados y tribunales de Barcelona, salvo que la ley atribuya otro fuero a los
+              consumidores.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>

@@ -15,9 +15,6 @@ const empresa = {
   telefonoHref: "tel:+34000000000",
   email: "correo@tudominio.es",
   horario: "Lunes a viernes, de 8:00 a 18:00",
-  // Opcional: pega aquí el src del iframe de Google Maps
-  // (Google Maps > Compartir > Insertar un mapa). Si lo dejas vacío,
-  // el mapa se genera a partir de la dirección.
   mapaEmbed: "",
 };
 
@@ -30,9 +27,9 @@ const columnas = [
   {
     titulo: "Servicios",
     enlaces: [
-      { texto: "Reformas integrales", href: "/#servicios" },
-      { texto: "Rehabilitación de fachadas", href: "/#servicios" },
-      { texto: "Alquiler y montaje de andamios", href: "/#servicios" },
+      { texto: "Reformas integrales", href: "/services#reformas-integrales" },
+      { texto: "Rehabilitación de fachadas", href: "/services#rehabilitacion-de-fachadas" },
+      { texto: "Alquiler y montaje de andamios", href: "/services#andamios" },
     ],
   },
   {
@@ -46,10 +43,10 @@ const columnas = [
   {
     titulo: "Legal",
     enlaces: [
-      { texto: "Política de privacidad", href: "/politica-de-privacidad" },
-      { texto: "Aviso legal", href: "/aviso-legal" },
-      { texto: "Política de cookies", href: "/politica-de-cookies" },
-      { texto: "Términos y condiciones", href: "/terminos-y-condiciones" },
+      { texto: "Política de privacidad", href: "/privacy#privacidad" },
+      { texto: "Aviso legal", href: "/privacy#aviso-legal" },
+      { texto: "Política de cookies", href: "/privacy#cookies" },
+      { texto: "Términos y condiciones", href: "/privacy#terminos" },
     ],
   },
 ];

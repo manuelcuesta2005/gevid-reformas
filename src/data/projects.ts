@@ -38,7 +38,7 @@ export const proyectos: Proyecto[] = [
     anio: 2025,
     alcance: "Redistribución, acabados y carpintería exterior",
     imagen: reforma1,
-    alt: "Interior reformado con grandes ventanales",
+    alt: "Cocina en L reformada con muebles blancos, encimera gris oscuro, campana extractora, horno y ventana oscilobatiente de PVC",
   },
   {
     ref: "GV-2025-009",
@@ -50,7 +50,7 @@ export const proyectos: Proyecto[] = [
     anio: 2025,
     alcance: "Revestimiento y protección exterior",
     imagen: rehabilitacion3,
-    alt: "Fachada de edificio rehabilitada",
+    alt: "Fachada de ladrillo visto con grandes ventanales de carpintería oscura y paños de pavés, reflejando el cielo",
   },
   {
     ref: "GV-2024-031",
@@ -62,7 +62,7 @@ export const proyectos: Proyecto[] = [
     anio: 2024,
     alcance: "Estructura homologada y accesos",
     imagen: andamios1,
-    alt: "Andamio instalado en fachada histórica",
+    alt: "Andamio tubular de varias alturas montado sobre fachada de ladrillo y revestimiento claro en una calle urbana",
   },
   {
     ref: "GV-2025-021",
@@ -74,7 +74,7 @@ export const proyectos: Proyecto[] = [
     anio: 2025,
     alcance: "Espacios conectados y materiales cálidos",
     imagen: reforma2,
-    alt: "Cocina abierta al salón con suelo de madera",
+    alt: "Baño reformado con mueble de lavabo blanco, inodoro suspendido, alicatado blanco y pared de gres con relieve gris",
   },
   {
     ref: "GV-2024-018",
@@ -86,7 +86,7 @@ export const proyectos: Proyecto[] = [
     anio: 2024,
     alcance: "Encuentros y acabados exteriores",
     imagen: rehabilitacion5,
-    alt: "Detalle de fachada con carpintería oscura",
+    alt: "Fachada blanca de patio interior con terrazas escalonadas, macetas con plantas y reja metálica en planta baja",
   },
   {
     ref: "GV-2025-027",
@@ -98,6 +98,6 @@ export const proyectos: Proyecto[] = [
     anio: 2025,
     alcance: "Plataformas de trabajo y montaje",
     imagen: andamios2,
-    alt: "Andamio multidireccional en obra de rehabilitación",
+    alt: "Andamio multidireccional con plataformas de trabajo en patio interior de edificio de fachada amarilla con terrazas",
   },
 ];
