@@ -1,50 +1,43 @@
 ---
-import type { Proyecto } from "../data/projects";
-import { etiquetas } from "../data/projects";
 import { Image } from "astro:assets";
+import type { Proyecto } from "../data/projects";
+import { etiquetas, servicioPorCategoria } from "../data/projects";
+import { servicios } from "../data/services";
 
 interface Props {
   proyecto: Proyecto;
-  destacado?: boolean;
 }
-const { proyecto: p, destacado = false } = Astro.props;
+const { proyecto: p } = Astro.props;
+
+const servicio = servicios.find((s) => s.slug === servicioPorCategoria[p.categoria]);
+const href = servicio
+  ? `/?servicio=${encodeURIComponent(servicio.titulo)}#solicitar-presupuesto`
+  : "/#solicitar-presupuesto";
 ---
 
-<article class="group flex h-full flex-col border border-white/10 bg-[#222] transition-colors hover:border-[#e8672a]/60">
-  <div class:list={["relative overflow-hidden", destacado ? "aspect-16/10" : "aspect-4/3"]}>
+<article class="group flex h-full flex-col overflow-hidden border border-white/10 bg-white/4">
+  <div class="aspect-4/3 overflow-hidden">
     <Image
       src={p.imagen}
       alt={p.alt}
       widths={[480, 800, 1200]}
-      sizes="(min-width: 1024px) 50vw, 100vw"
+      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       loading="lazy"
-      class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+      class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
     />
-    <span class="pointer-events-none absolute left-3 top-3 h-4 w-4 border-l border-t border-[#e8672a]"></span>
-    <span class="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-[#e8672a]"></span>
-    <span class="absolute left-0 top-0 translate-x-8 translate-y-2 bg-[#1c1c1c]/80 px-2 py-1 text-xs text-white/70 backdrop-blur">
-      {p.ref}
-    </span>
   </div>
 
-  <div class="flex flex-1 flex-col gap-3 p-5">
-    <p class="text-sm text-[#e8672a]">{etiquetas[p.categoria]}</p>
-    <h3 class="text-xl font-light leading-snug text-white">{p.titulo}</h3>
-    <p class="text-sm text-white/60">{p.alcance}</p>
-  </div>
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <p class="text-sm text-white/60">{etiquetas[p.categoria]} · {p.ubicacion}</p>
+    <h3 class="mt-2 text-xl font-medium leading-snug tracking-tight text-white">{p.titulo}</h3>
+    <p class="mt-2 text-sm leading-relaxed text-white/70">{p.alcance}</p>
+    <p class="mt-4 text-sm text-white/50">{p.superficie} · {p.plazo} · {p.anio}</p>
 
-  <dl class="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 text-sm">
-    <div class="px-5 py-3">
-      <dt class="text-xs text-white/40">Superficie</dt>
-      <dd class="mt-0.5 text-white/90">{p.superficie}</dd>
-    </div>
-    <div class="px-4 py-3">
-      <dt class="text-xs text-white/40">Plazo</dt>
-      <dd class="mt-0.5 text-white/90">{p.plazo}</dd>
-    </div>
-    <div class="px-4 py-3">
-      <dt class="text-xs text-white/40">Año</dt>
-      <dd class="mt-0.5 text-white/90">{p.anio}</dd>
-    </div>
-  </dl>
+    <a
+      href={href}
+      class="mt-auto self-start pt-5 text-sm font-semibold text-[#EF5F17] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+    >
+      Pedir un proyecto así <span aria-hidden="true">→</span>
+    </a>
+  </div>
 </article>

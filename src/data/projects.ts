@@ -101,3 +101,9 @@ export const proyectos: Proyecto[] = [
     alt: "Andamio multidireccional con plataformas de trabajo en patio interior de edificio de fachada amarilla con terrazas",
   },
 ];
+
+export const servicioPorCategoria: Record<Categoria, string> = {
+  reformas: "reformas-integrales",
+  fachadas: "rehabilitacion-de-fachadas",
+  andamios: "andamios",
+};

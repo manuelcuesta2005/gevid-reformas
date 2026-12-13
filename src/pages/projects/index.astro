@@ -1,137 +1,77 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
+import CtaBand from "../../components/CtaBand.astro";
 import { proyectos, etiquetas } from "../../data/projects";
 import type { Categoria } from "../../data/projects";
-
-// Anchos en rejilla de 12 columnas (patrón del diseño de Figma)
-const spans = [7, 5, 5, 7, 6, 6];
 
 const filtros: { id: "todos" | Categoria; label: string }[] = [
   { id: "todos", label: "Todos" },
   ...(Object.keys(etiquetas) as Categoria[]).map((id) => ({ id, label: etiquetas[id] })),
 ];
-const contar = (id: string) =>
-  id === "todos" ? proyectos.length : proyectos.filter((p) => p.categoria === id).length;
-
-const m2Total = proyectos
-  .map((p) => parseInt(p.superficie.replace(/\./g, ""), 10))
-  .reduce((a, b) => a + b, 0)
-  .toLocaleString("es-ES");
 ---
 
 <Layout>
   <main class="bg-[#1c1c1c] text-white">
     <!-- Cabecera -->
-    <section class="relative mx-auto max-w-7xl px-6 pb-12 pt-20 sm:px-8">
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent)"
-      ></div>
-
-      <div class="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div>
-          <p class="mb-4 text-[#e8672a]">Gevid Reformas S.L. / Proyectos</p>
-          <h1 class="text-4xl font-light leading-[1.05] sm:text-6xl">
-            Espacios.<br />Envolventes.<br />Nuevas posibilidades.
-          </h1>
-        </div>
-        <p class="max-w-xs text-white/60">
-          Una mirada a los espacios, los materiales y las soluciones que definen nuestras tres especialidades.
-        </p>
-      </div>
-
-      <!-- Cifras de obra, calculadas desde los datos -->
-      <dl class="relative mt-14 grid grid-cols-2 border-y border-white/10 sm:grid-cols-3">
-        <div class="py-5 pr-6">
-          <dt class="text-sm text-white/50">Proyectos en esta selección</dt>
-          <dd class="mt-1 text-3xl font-light">{proyectos.length}</dd>
-        </div>
-        <div class="border-l border-white/10 py-5 pl-6">
-          <dt class="text-sm text-white/50">Superficie intervenida</dt>
-          <dd class="mt-1 text-3xl font-light">{m2Total} <span class="text-lg text-white/50">m²</span></dd>
-        </div>
-        <div class="hidden border-l border-white/10 py-5 pl-6 sm:block">
-          <dt class="text-sm text-white/50">Especialidades</dt>
-          <dd class="mt-1 text-3xl font-light text-[#e8672a]">3</dd>
-        </div>
-      </dl>
+    <section class="mx-auto max-w-7xl px-6 pb-8 pt-12 sm:px-8 md:pb-10 md:pt-16">
+      <h1 class="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
+        Trabajos recientes
+      </h1>
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+        Una selección de reformas, fachadas y montajes de andamios que hemos realizado en el área de Barcelona.
+      </p>
     </section>
 
-    <!-- Filtros + rejilla -->
-    <section class="mx-auto max-w-7xl px-6 pb-24 sm:px-8">
-      <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos por especialidad">
+    <!-- Filtros + cuadrícula -->
+    <section class="mx-auto max-w-7xl px-6 pb-16 sm:px-8 md:pb-24">
+      <div id="filtros" class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos por servicio">
         {filtros.map((f, i) => (
           <button
             type="button"
             data-filter={f.id}
             aria-pressed={i === 0 ? "true" : "false"}
-            class="filter-btn border border-white/15 px-4 py-2 text-sm text-white/70 transition-colors hover:border-white/40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8672a] aria-pressed:border-[#e8672a] aria-pressed:bg-[#e8672a] aria-pressed:text-white"
+            class="rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium text-white/80 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-[#1c1c1c]"
           >
             {f.label}
-            <span class="ml-1 text-xs opacity-60">{contar(f.id)}</span>
           </button>
         ))}
       </div>
 
-      <ul id="grid" class="grid grid-cols-12 gap-5">
-        {proyectos.map((p, i) => (
-          <li class="project col-span-12" data-categoria={p.categoria} style={`--span:${spans[i % spans.length]}`}>
-            <ProjectCard proyecto={p} destacado={spans[i % spans.length] === 7} />
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {proyectos.map((p) => (
+          <li class="project" data-categoria={p.categoria}>
+            <ProjectCard proyecto={p} />
           </li>
         ))}
       </ul>
     </section>
 
-    <!-- CTA -->
-    <section class="border-t border-[#e8672a]/70">
-      <div class="mx-auto grid max-w-7xl gap-8 px-6 py-20 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-center">
-        <div>
-          <h2 class="text-3xl font-light sm:text-5xl">¿Qué te gustaría transformar?</h2>
-          <p class="mt-4 max-w-lg text-white/60">
-            Cuéntanos qué necesitas. Solicita tu presupuesto directamente, sin registrarte en el área de clientes.
-          </p>
-        </div>
-        <div class="flex flex-col items-start gap-2">
-          <a
-            href="/contact"
-            class="bg-[#e8672a] px-8 py-4 text-white transition-colors hover:bg-[#f07a3f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            Solicitar presupuesto ↗
-          </a>
-          <span class="text-sm text-white/40">Sin necesidad de crear una cuenta.</span>
-        </div>
-      </div>
-    </section>
+    <CtaBand />
   </main>
 </Layout>
 
-<style is:global>
-  @media (min-width: 1024px) {
-    .project { grid-column: span var(--span, 6) / span var(--span, 6); }
-  }
-  .project[hidden] { display: none; }
-</style>
-
 <script>
-  const botones = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
-  const items = document.querySelectorAll<HTMLElement>(".project");
-  const patron = [7, 5, 5, 7, 6, 6];
+  function initFiltros() {
+    const grupo = document.getElementById("filtros");
+    if (!grupo || grupo.dataset.bound === "true") return;
+    grupo.dataset.bound = "true";
 
-  function filtrar(id: string) {
-    let visibles = 0;
-    items.forEach((el) => {
-      const coincide = id === "todos" || el.dataset.categoria === id;
-      el.hidden = !coincide;
-      if (coincide) {
-        // Reajusta el ritmo de la rejilla con los elementos visibles
-        el.style.setProperty("--span", String(patron[visibles % patron.length]));
-        visibles++;
-      }
+    const botones = grupo.querySelectorAll<HTMLButtonElement>("button[data-filter]");
+    const items = document.querySelectorAll<HTMLElement>(".project");
+
+    grupo.addEventListener("click", (e) => {
+      const boton = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-filter]");
+      if (!boton) return;
+      const id = boton.dataset.filter!;
+
+      items.forEach((el) => {
+        el.hidden = !(id === "todos" || el.dataset.categoria === id);
+      });
+      botones.forEach((b) => b.setAttribute("aria-pressed", String(b === boton)));
     });
-    botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === id)));
   }
 
-  botones.forEach((b) => b.addEventListener("click", () => filtrar(b.dataset.filter!)));
+  initFiltros();
+  document.addEventListener("astro:page-load", initFiltros);
 </script>
