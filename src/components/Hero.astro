@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import Photo1 from "../assets/photo1.jpeg";
+import Photo2 from "../assets/photo2.jpeg";
+import Photo3 from "../assets/photo3.jpeg";
+import { empresa } from "../data/enterprise";
+
+// TODO: describe cada foto de verdad (qué obra es, qué se ve)
+const photos = [
+  { src: Photo1, alt: "Salón reformado con iluminación cálida y suelo de madera" },
+  { src: Photo2, alt: "Descripción de la obra 2" },
+  { src: Photo3, alt: "Descripción de la obra 3" },
+];
+---
+
+<section class="relative isolate w-full overflow-hidden border-b-4 border-[#EF5F17] bg-[#1c1c1c]">
+  <!-- Fondo: fotos + degradado -->
+  <div id="hero-carousel" class="absolute inset-0 -z-10">
+    {photos.map((photo, i) => (
+      <div
+        data-carousel-item
+        class:list={[
+          "absolute inset-0 transition-opacity duration-1000 ease-in-out",
+          i === 0 ? "opacity-100" : "opacity-0",
+        ]}
+      >
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          widths={[640, 1024, 1600]}
+          sizes="100vw"
+          loading={i === 0 ? "eager" : "lazy"}
+          fetchpriority={i === 0 ? "high" : undefined}
+          class="h-full w-full object-cover"
+        />
+      </div>
+    ))}
+    <div class="absolute inset-0 bg-linear-to-t from-black/85 via-black/60 to-black/30 md:bg-linear-to-r md:from-black/85 md:via-black/55 md:to-black/10"></div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="mx-auto flex min-h-[78svh] max-w-7xl items-center px-6 py-20 sm:px-8 md:min-h-[85svh]">
+    <div class="max-w-2xl text-white">
+      <!-- TODO: confirmar zona de trabajo con el cliente -->
+      <p class="text-sm font-medium text-white/80">
+        Reformas, fachadas y andamios en Cornellà de Llobregat y alrededores
+      </p>
+      <h1 class="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl">
+        Reformas y rehabilitación de fachadas con presupuesto claro y sin sorpresas.
+      </h1>
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+        Más de 20 años transformando viviendas, locales y edificios. Cuéntanos tu proyecto y te preparamos una propuesta sin compromiso.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a
+          href="/#solicitar-presupuesto"
+          class="inline-flex items-center justify-center rounded-xl bg-[#EF5F17] px-7 py-3.5 text-base font-semibold text-[#1c1c1c] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Pedir presupuesto
+        </a>
+        <a
+          href={`tel:${empresa.telefonoHref}`}
+          class="inline-flex items-center justify-center rounded-xl border border-white/40 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Llamar al {empresa.telefono}
+        </a>
+      </div>
+      <p class="mt-6 text-sm text-white/70">Presupuesto sin compromiso · Respuesta en 24-48 h</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  let timer: number | undefined;
+
+  function setupHero() {
+    const root = document.getElementById("hero-carousel");
+    if (!root) return;
+    const items = root.querySelectorAll<HTMLElement>("[data-carousel-item]");
+    if (items.length < 2) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    clearInterval(timer);
+    let current = 0;
+    timer = window.setInterval(() => {
+      items[current].classList.replace("opacity-100", "opacity-0");
+      current = (current + 1) % items.length;
+      items[current].classList.replace("opacity-0", "opacity-100");
+    }, 5000);
+  }
+
+  setupHero();
+  document.addEventListener("astro:page-load", setupHero);
+</script>

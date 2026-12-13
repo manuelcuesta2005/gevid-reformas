@@ -1,4 +1,6 @@
 ---
+import { servicios as listaServicios } from '../data/services';
+
 interface Props {
   /** Endpoint que recibirá el POST (tu API route, Formspree, etc.) */
   action?: string;
@@ -6,12 +8,8 @@ interface Props {
 
 const { action = "/api/contact" } = Astro.props;
 
-const servicios = [
-  "Reformas integrales",
-  "Rehabilitación de fachadas",
-  "Alquiler y montaje de andamios",
-  "Otro",
-];
+
+const servicios = [...listaServicios.map((s) => s.titulo), "Otro"];
 
 const label = "mb-2 block text-sm text-white/80";
 
@@ -72,7 +70,7 @@ const field =
   </label>
 
   <!-- Honeypot anti-spam: invisible para personas -->
-  <div class="absolute left-[9999px]" aria-hidden="true">
+  <div class="absolute h-0 w-0 overflow-hidden opacity-0" aria-hidden="true">
     <label>No rellenar <input type="text" name="web" tabindex="-1" autocomplete="off" /></label>
   </div>
 

@@ -1,4 +1,6 @@
 ---
+import { empresa } from "../data/enterprise";
+
 const servicios = [
   {
     titulo: "Reformas integrales",
@@ -23,26 +25,24 @@ const servicios = [
 ---
 
 <!-- HERO -->
-<section class="mx-auto max-w-7xl px-6 pb-12 pt-16 sm:px-8 md:pb-16 md:pt-24">
-    <p class="text-sm font-medium text-[#EF5F17]">Nuestros servicios</p>
+<section class="mx-auto max-w-7xl px-6 pb-10 pt-12 sm:px-8 md:pb-14 md:pt-16">
+    <p class="text-sm font-medium text-white/60">Nuestros servicios</p>
 
-    <div class="mt-4 flex flex-col gap-8 md:flex-row md:items-end md:justify-between md:gap-16">
-    <h1 class="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-7xl">
+    <h1 class="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
         Una solución para cada transformación.
     </h1>
 
-    <a
-        href="#lista-servicios"
-        class="group flex shrink-0 items-center gap-3 text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:max-w-56 md:text-base"
-    >
-        <span>Conoce con más detalle nuestros servicios</span>
-        <span
-        aria-hidden="true"
-        class="flex h-10 w-10 shrink-0 items-center justify-center border border-white/20 transition-colors group-hover:border-[#EF5F17] group-hover:bg-[#EF5F17] group-hover:text-[#1c1c1c]"
-        >
-        ↓
-        </span>
-    </a>
+    <p class="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+        Elige el servicio que necesitas o cuéntanos tu caso y te orientamos.
+    </p>
+
+    <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+        <a href="/#solicitar-presupuesto" class="inline-flex items-center justify-center rounded-xl bg-[#EF5F17] px-6 py-3.5 text-base font-semibold text-[#1c1c1c] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        Pedir presupuesto
+        </a>
+        <a href={empresa.telefonoHref} class="inline-flex items-center justify-center rounded-xl border border-white/40 px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        Llamar al {empresa.telefono}
+        </a>
     </div>
 </section>
 

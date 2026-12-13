@@ -1,0 +1,24 @@
+---
+import { empresa } from "../data/enterprise";
+
+interface Props {
+  servicio: string;
+}
+const { servicio } = Astro.props;
+const href = `/?servicio=${encodeURIComponent(servicio)}#solicitar-presupuesto`;
+---
+
+<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+  <a
+    href={href}
+    class="inline-flex items-center justify-center rounded-xl bg-[#EF5F17] px-6 py-3.5 text-base font-semibold text-[#1c1c1c] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+  >
+    Pedir presupuesto
+  </a>
+  <a
+    href={empresa.telefonoHref}
+    class="inline-flex items-center justify-center rounded-xl border border-white/40 px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+  >
+    Llamar al {empresa.telefono}
+  </a>
+</div>

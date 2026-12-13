@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { Servicio } from "../data/services";
+import ServiceCtaAstroComponent, { ServiceCta } from "./ServiceCta.astro";
 
 interface Props {
   servicio: Servicio;
@@ -49,9 +50,9 @@ const { servicio: s, invertido = false } = Astro.props;
     </ul>
 
     <!-- Ficha técnica -->
-    <dl class="mt-8 grid max-w-xl grid-cols-3 border-y border-white/10">
+    <dl class="mt-8 grid max-w-xl border-y border-white/10 sm:grid-cols-3">
       {s.ficha.map((f, i) => (
-        <div class:list={["py-4 pr-4", i > 0 && "border-l border-white/10 pl-4"]}>
+        <div class:list={["py-4 sm:pr-4", i > 0 && "border-t border-white/10 sm:border-l sm:border-t-0 sm:pl-4"]}>
           <dt class="text-[11px] uppercase tracking-[0.12em] text-white/40">{f.etiqueta}</dt>
           <dd class="mt-1.5 text-sm font-medium text-white">{f.valor}</dd>
         </div>
@@ -60,11 +61,6 @@ const { servicio: s, invertido = false } = Astro.props;
 
     <p class="mt-6 text-sm text-white/60">{s.cierre}</p>
 
-    <a
-      href={`/#solicitar-presupuesto`}
-      class="mt-5 inline-block text-sm font-medium text-[#EF5F17] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-    >
-      Pedir presupuesto para este servicio ↗
-    </a>
+    <ServiceCta servicio={s.titulo} />
   </div>
 </article>

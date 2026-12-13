@@ -1,22 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import IconGevid from "../assets/icon2-gevid.png";
-
-// ─── DATOS DE LA EMPRESA: rellena estos campos ───────────────────────────────
-const empresa = {
-  nombre: "Gevid",
-  razonSocial: "Gevid Reformas S.L.",
-  cif: "CIF pendiente de completar",
-  lema: "Construimos confianza. Entregamos excelencia.",
-  descripcion:
-    " Reformas integrales, rehabilitación de fachadas y alquiler y montaje de andamios, con propuestas detalladas y plazos claros.",
-  direccion: "C/d'iscle soler n'46, Cornellá de Llobregat",
-  telefono: "+34 000 000 000",
-  telefonoHref: "tel:+34000000000",
-  email: "correo@tudominio.es",
-  horario: "Lunes a viernes, de 8:00 a 18:00",
-  mapaEmbed: "",
-};
+import { empresa } from "../data/enterprise";
 
 const mapaSrc =
   empresa.mapaEmbed ||
