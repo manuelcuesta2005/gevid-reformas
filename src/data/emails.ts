@@ -81,20 +81,23 @@ export function emailParaEmpresa(d: Solicitud) {
   };
 }
 
-/** Correo de confirmación que recibe el cliente */
+/**
+ * Correo de confirmación que recibe el cliente.
+ * No repite el mensaje, y solo saluda por el nombre si parece un nombre: la dirección la escribe
+ * cualquiera en el formulario, y así nadie puede usarlo para mandar textos o enlaces a terceros.
+ */
 export function emailParaCliente(d: Solicitud) {
+  const nombre = /^[\p{L}\s'’-]{2,50}$/u.test(d.nombre) ? d.nombre : "";
   const cuerpo = `
-    <h1 style="margin:0 0 16px;font-size:22px;">¡Hemos recibido tu solicitud, ${esc(d.nombre)}!</h1>
+    <h1 style="margin:0 0 16px;font-size:22px;">¡Hemos recibido tu solicitud${nombre ? `, ${esc(nombre)}` : ""}!</h1>
     <p style="margin:0 0 16px;">Gracias por contactar con Gevid Reformas. Ya tenemos tu petición sobre
       <strong style="color:#EF5F17;">${esc(d.servicio)}</strong> y nuestro equipo la revisará para
       contactarte lo antes posible, normalmente en menos de <strong>24–48 horas laborables</strong>.</p>
-    <p style="margin:0 0 8px;color:#777;font-size:14px;">Esto es lo que nos enviaste:</p>
-    <div style="background:#f4f4f5;border-left:4px solid #EF5F17;padding:14px 16px;border-radius:6px;white-space:pre-wrap;font-size:15px;">${esc(d.mensaje)}</div>
     <p style="margin:24px 0 0;color:#555;font-size:14px;">Si necesitas añadir algo, responde a este correo.</p>`;
 
   return {
     subject: "Hemos recibido tu solicitud · Gevid Reformas",
     html: layout("Solicitud recibida", "Tu solicitud ha sido enviada correctamente", cuerpo),
-    text: `Hola ${d.nombre}, hemos recibido tu solicitud sobre "${d.servicio}". Te contactaremos en 24-48 horas laborables.`,
+    text: `Hola${nombre ? ` ${nombre}` : ""}, hemos recibido tu solicitud sobre "${d.servicio}". Te contactaremos en 24-48 horas laborables.`,
   };
 }

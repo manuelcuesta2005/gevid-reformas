@@ -11,14 +11,17 @@ const filtros: { id: "todos" | Categoria; label: string }[] = [
 ];
 ---
 
-<Layout>
-  <main class="bg-[#1c1c1c] text-white">
+<Layout
+  title="Proyectos de reformas, fachadas y andamios | Gevid Reformas"
+  description="Selección de reformas integrales, rehabilitación de fachadas y montajes de andamios en el área de Barcelona."
+>
+  <div class="bg-bg text-fg">
     <!-- Cabecera -->
     <section class="mx-auto max-w-7xl px-6 pb-8 pt-12 sm:px-8 md:pb-10 md:pt-16">
       <h1 class="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
         Trabajos recientes
       </h1>
-      <p class="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-fg/70 sm:text-lg">
         Una selección de reformas, fachadas y montajes de andamios que hemos realizado en el área de Barcelona.
       </p>
     </section>
@@ -31,7 +34,7 @@ const filtros: { id: "todos" | Categoria; label: string }[] = [
             type="button"
             data-filter={f.id}
             aria-pressed={i === 0 ? "true" : "false"}
-            class="rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium text-white/80 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-[#1c1c1c]"
+            class="rounded-full border border-fg/20 px-5 py-2.5 text-sm font-medium text-fg/80 transition-colors hover:border-fg/50 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
           >
             {f.label}
           </button>
@@ -48,7 +51,7 @@ const filtros: { id: "todos" | Categoria; label: string }[] = [
     </section>
 
     <CtaBand />
-  </main>
+  </div>
 </Layout>
 
 <script>

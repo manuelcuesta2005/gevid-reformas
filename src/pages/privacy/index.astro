@@ -1,17 +1,14 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { empresa as base } from "../../data/enterprise";
 
+// Un solo origen de datos: lo común viene de enterprise.ts, aquí solo lo específico del aviso legal
 const empresa = {
-  razonSocial: "Gevid S.L.",
+  ...base,
   nombreComercial: "Gevid Reformas",
-  cif: "[CIF]",
-  domicilio: "C/ d'Iscle Soler, 46, Cornellà de Llobregat",
-  registro: "[Registro Mercantil de Barcelona, Tomo X, Folio X, Hoja B-XXXXX]",
-  email: "[correo@dominio.com]",
-  telefono: "[+34 000 000 000]",
   dominio: "gevidreformas.com",
 };
-const actualizacion = "7 de noviembre de 2026";
+const actualizacion = "21 de diciembre de 2026";
 
 const secciones = [
   { id: "aviso-legal", titulo: "Aviso legal" },
@@ -20,42 +17,40 @@ const secciones = [
   { id: "terminos", titulo: "Términos y condiciones" },
 ];
 
-// Clases reutilizadas. Si tu tailwind.config / @theme ya define el naranja y los grises
-// de la marca, cambia los valores arbitrarios (#e8641b, #242424, #333...) por tus tokens.
 const section =
-  "scroll-mt-24 mb-14 border-b border-[#333] pb-14 last:mb-0 last:border-b-0 last:pb-0";
-const h2 = "mb-6 text-3xl font-normal text-[#e8641b]";
+  "scroll-mt-24 mb-14 border-b border-fg/15 pb-14 last:mb-0 last:border-b-0 last:pb-0";
+const h2 = "mb-6 text-3xl font-normal text-accent";
 const h3 = "mb-2 mt-8 text-lg font-medium";
-const p = "mb-4 max-w-[70ch] leading-7 text-[#cfcac3]";
-const a = "text-[#e8641b] underline-offset-4 hover:underline";
-const tableWrap = "my-5 overflow-x-auto border border-[#333]";
-const table = "w-full min-w-[560px] border-collapse bg-[#242424] text-[15px]";
-const th = "px-4 py-3 text-left align-top font-normal text-[#9a958e]";
-const td = "border-t border-[#333] px-4 py-3 text-left align-top leading-relaxed";
-const dl = "mt-5 border border-[#333] bg-[#242424]";
+const p = "mb-4 max-w-[70ch] leading-7 text-fg/80";
+const a = "text-accent underline-offset-4 hover:underline";
+const tableWrap = "my-5 overflow-x-auto border border-fg/15";
+const table = "w-full min-w-[560px] border-collapse bg-fg/5 text-[15px]";
+const th = "px-4 py-3 text-left align-top font-normal text-fg/60";
+const td = "border-t border-fg/15 px-4 py-3 text-left align-top leading-relaxed";
+const dl = "mt-5 border border-fg/15 bg-fg/5";
 const dlRow =
-  "grid gap-1 border-b border-[#333] px-5 py-3 last:border-b-0 sm:grid-cols-[11rem_1fr] sm:gap-4";
+  "grid gap-1 border-b border-fg/15 px-5 py-3 last:border-b-0 sm:grid-cols-[11rem_1fr] sm:gap-4";
 ---
 
 <Layout
   title="Información legal | Gevid Reformas"
   description="Aviso legal, política de privacidad, política de cookies y términos y condiciones de Gevid Reformas."
 >
-  <main class="bg-[#1c1c1c] text-[#e9e6e1]">
+  <div class="bg-bg text-fg">
     <div class="mx-auto max-w-275 px-6 pb-24 pt-16">
-      <header class="mb-10 border-b border-[#333] pb-8">
+      <header class="mb-10 border-b border-fg/15 pb-8">
         <h1 class="mb-2 text-[clamp(2rem,5vw,3.25rem)] font-light">Información legal</h1>
-        <p class="text-[#9a958e]">Última actualización: {actualizacion}</p>
+        <p class="text-fg/60">Última actualización: {actualizacion}</p>
       </header>
 
       <div class="grid items-start gap-8 md:grid-cols-[220px_minmax(0,1fr)] md:gap-14">
         <nav class="md:sticky md:top-24" aria-label="Índice legal">
-          <ul class="flex flex-wrap gap-2 md:block md:gap-0 md:border-l md:border-[#333]">
+          <ul class="flex flex-wrap gap-2 md:block md:gap-0 md:border-l md:border-fg/15">
             {secciones.map((s) => (
               <li>
                 <a
                   href={`#${s.id}`}
-                  class="block border border-[#333] px-4 py-2 text-[#9a958e] transition-colors hover:text-[#e9e6e1] focus-visible:text-[#e9e6e1] focus-visible:outline-none md:-ml-px md:border-0 md:border-l-2 md:border-transparent md:py-2.5 md:hover:border-[#e8641b] md:focus-visible:border-[#e8641b]"
+                  class="block border border-fg/15 px-4 py-2 text-fg/60 transition-colors hover:text-fg focus-visible:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg md:-ml-px md:border-0 md:border-l-2 md:border-transparent md:py-2.5 md:hover:border-brand md:focus-visible:border-brand"
                 >
                   {s.titulo}
                 </a>
@@ -79,8 +74,8 @@ const dlRow =
               <div class={dlRow}><dt class="text-[#9a958e]">Razón social</dt><dd>{empresa.razonSocial}</dd></div>
               <div class={dlRow}><dt class="text-[#9a958e]">Nombre comercial</dt><dd>{empresa.nombreComercial}</dd></div>
               <div class={dlRow}><dt class="text-[#9a958e]">CIF</dt><dd>{empresa.cif}</dd></div>
-              <div class={dlRow}><dt class="text-[#9a958e]">Domicilio</dt><dd>{empresa.domicilio}</dd></div>
-              <div class={dlRow}><dt class="text-[#9a958e]">Inscripción</dt><dd>{empresa.registro}</dd></div>
+              <div class={dlRow}><dt class="text-[#9a958e]">Domicilio</dt><dd>{empresa.direccion}</dd></div>
+              {empresa.registro && <div class={dlRow}><dt class="text-[#9a958e]">Inscripción</dt><dd>{empresa.registro}</dd></div>}
               <div class={dlRow}><dt class="text-[#9a958e]">Correo electrónico</dt><dd>{empresa.email}</dd></div>
               <div class={dlRow}><dt class="text-[#9a958e]">Teléfono</dt><dd>{empresa.telefono}</dd></div>
             </dl>
@@ -134,7 +129,7 @@ const dlRow =
 
             <h3 class={h3}>1. Responsable del tratamiento</h3>
             <p class={p}>
-              {empresa.razonSocial}, CIF {empresa.cif}, con domicilio en {empresa.domicilio}. Contacto
+              {empresa.razonSocial}, CIF {empresa.cif}, con domicilio en {empresa.direccion}. Contacto
               para asuntos de privacidad: {empresa.email}.
             </p>
 
@@ -163,11 +158,6 @@ const dlRow =
                     <td class={td}>Cumplir obligaciones fiscales, contables y de seguridad en obra</td>
                     <td class={td}>Datos identificativos y de facturación</td>
                     <td class={td}>Obligación legal (art. 6.1.c)</td>
-                  </tr>
-                  <tr>
-                    <td class={td}>Estadísticas de uso del sitio, solo si aceptas las cookies analíticas</td>
-                    <td class={td}>Datos de navegación seudonimizados</td>
-                    <td class={td}>Consentimiento (art. 6.1.a)</td>
                   </tr>
                 </tbody>
               </table>
@@ -242,36 +232,35 @@ const dlRow =
                 </thead>
                 <tbody>
                   <tr>
-                    <td class={td}>Técnicas / necesarias</td>
-                    <td class={td}>Funcionamiento básico del sitio y recordar tu elección sobre cookies</td>
-                    <td class={td}>Sesión o hasta 12 meses</td>
+                    <td class={td}>Almacenamiento técnico (localStorage)</td>
+                    <td class={td}>Recordar si prefieres el tema claro u oscuro. No te identifica</td>
+                    <td class={td}>Hasta que lo borres en tu navegador</td>
                     <td class={td}>No necesario</td>
                   </tr>
                   <tr>
-                    <td class={td}>Analíticas <em>(solo si se activan)</em></td>
-                    <td class={td}>Medir visitas y uso del sitio de forma agregada. Proveedor: [indicar, p. ej. Google Analytics]</td>
-                    <td class={td}>[según proveedor]</td>
-                    <td class={td}>Necesario</td>
+                    <td class={td}>De terceros (Google Maps)</td>
+                    <td class={td}>Mostrar el mapa de ubicación. Solo se carga si pulsas «Ver mapa»</td>
+                    <td class={td}>Según la política de Google</td>
+                    <td class={td}>Necesario: lo das al pulsar «Ver mapa»</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p class={p}>
-              No utilizamos cookies publicitarias ni de perfilado. Las cookies que no sean estrictamente
-              necesarias solo se instalarán si las aceptas.
+              No utilizamos cookies analíticas, publicitarias ni de perfilado.
             </p>
 
             <h3 class={h3}>3. Cómo gestionar o desactivar las cookies</h3>
             <p class={p}>
-              Puedes cambiar tu elección en cualquier momento desde el aviso de cookies del sitio, o
-              bloquearlas y eliminarlas desde la configuración de tu navegador (Chrome, Firefox, Safari,
-              Edge, Brave). Bloquear las cookies técnicas puede afectar al funcionamiento del sitio.
+              Puedes bloquear o eliminar las cookies y los datos guardados desde la configuración de tu
+              navegador (Chrome, Firefox, Safari, Edge, Brave). Si no quieres cookies de Google Maps,
+              basta con no abrir el mapa.
             </p>
 
             <h3 class={h3}>4. Cookies de terceros</h3>
             <p class={p}>
-              Si incorporamos contenido de terceros (mapas, vídeos, redes sociales), estos pueden
-              instalar sus propias cookies. Consulta las políticas de cada proveedor para más detalle.
+              Al abrir el mapa, Google recibe tu dirección IP y puede instalar sus propias cookies.
+              Consulta la <a class={a} href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad de Google</a>.
             </p>
           </section>
 
@@ -337,5 +326,5 @@ const dlRow =
         </div>
       </div>
     </div>
-  </main>
+  </div>
 </Layout>

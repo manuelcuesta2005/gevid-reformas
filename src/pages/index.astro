@@ -14,25 +14,27 @@ const stats = [
 ];
 ---
 
-<Layout>
+<Layout title="Reformas, fachadas y andamios en Barcelona | Gevid Reformas">
   <Hero />
-  <section class="bg-[#1c1c1c]">
-    <div class="w-full bg-white px-6 py-10 text-[#1c1c1c] sm:px-8 md:py-14">
-      <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-0">
-        {stats.map((s) => (
-          <li class="lg:border-l lg:border-[#1c1c1c]/15 lg:pl-8 lg:first:border-l-0 lg:first:pl-0">
-            <p class:list={["text-4xl font-bold tracking-tight sm:text-5xl", s.destacado && "text-[#EF5F17]"]}>
-              {s.valor}
-            </p>
-            <p class="mt-1 text-sm text-[#1c1c1c]/70 sm:text-base">{s.etiqueta}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-    <ServiceSection />
-    <ProcessSection />
-    <div class="w-full bg-[#141414] p-4">
-      <ContactSection />
-    </div>
-  </section>
+  <div class="bg-bg text-fg">
+    <section class="bg-bg">
+      <div id="empresa" class="w-full bg-inverse px-6 py-10 text-on-inverse sm:px-8 md:py-14">
+        <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-0">
+          {stats.map((s) => (
+            <li class="lg:border-l lg:border-on-inverse/15 lg:pl-8 lg:first:border-l-0 lg:first:pl-0">
+              <p class:list={["text-4xl font-bold tracking-tight sm:text-5xl", s.destacado && "text-brand"]}>
+                {s.valor}
+              </p>
+              <p class="mt-1 text-sm text-on-inverse/70 sm:text-base">{s.etiqueta}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <ServiceSection />
+      <ProcessSection />
+      <div class="w-full bg-deep p-4">
+        <ContactSection />
+      </div>
+    </section>
+  </div>
 </Layout>

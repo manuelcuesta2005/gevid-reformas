@@ -33,17 +33,17 @@ const servicios: Servicio[] = [
 ];
 ---
 
-<section id="servicios" class="w-full bg-[#1c1c1c] px-6 py-16 text-white sm:px-8 md:py-24">
+<section id="servicios" class="w-full bg-bg px-6 py-16 text-fg sm:px-8 md:py-24">
   <div class="mx-auto max-w-7xl">
     <!-- Encabezado -->
     <div class="grid gap-6 md:grid-cols-2 md:items-end md:gap-16">
       <div>
-        <p class="text-sm font-medium text-[#EF5F17]">Construimos confianza. Entregamos excelencia.</p>
+        <p class="text-sm font-medium text-accent">Construimos confianza. Entregamos excelencia.</p>
         <h2 class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
           Servicios de reformas y fachadas
         </h2>
       </div>
-      <p class="max-w-xl text-base leading-relaxed text-white/70 md:justify-self-end">
+      <p class="max-w-xl text-base leading-relaxed text-fg/70 md:justify-self-end">
         Abordamos cada proyecto con absoluta transparencia, asesoramiento personalizado y una ejecución técnica rigurosa.
       </p>
     </div>
@@ -51,14 +51,14 @@ const servicios: Servicio[] = [
     <!-- Tarjetas -->
     <div class="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-3">
       {servicios.map((s) => (
-        <article class="flex flex-col border border-white/10 bg-white/4">
+        <article class="flex flex-col border border-fg/10 bg-fg/5">
           {s.imagen && (
             <Image src={s.imagen} alt={s.titulo} class="aspect-16/10 w-full object-cover" />
           )}
 
           <div class="flex flex-1 flex-col gap-3 p-6 sm:p-8">
             {!s.imagen && (
-              <span class="mb-3 flex h-12 w-12 items-center justify-center border border-[#EF5F17]/60 text-[#EF5F17]">
+              <span class="mb-3 flex h-12 w-12 items-center justify-center border border-accent/60 text-accent">
                 <svg class="h-6 w-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                   <Fragment set:html={s.icono} />
                 </svg>
@@ -66,11 +66,11 @@ const servicios: Servicio[] = [
             )}
 
             <h3 class="text-xl font-medium tracking-tight">{s.titulo}</h3>
-            <p class="text-base leading-relaxed text-white/70">{s.descripcion}</p>
+            <p class="text-base leading-relaxed text-fg/70">{s.descripcion}</p>
 
             <a
               href="/#solicitar-presupuesto"
-              class="mt-auto inline-block self-start pt-4 text-sm font-medium text-[#EF5F17] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              class="mt-auto inline-block self-start pt-4 text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"
             >
               Pedir presupuesto ↗
             </a>

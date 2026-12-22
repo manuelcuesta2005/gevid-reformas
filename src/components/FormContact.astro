@@ -7,50 +7,46 @@ interface Props {
 }
 
 const { action = "/api/contact" } = Astro.props;
-
-
 const servicios = [...listaServicios.map((s) => s.titulo), "Otro"];
-
-const label = "mb-2 block text-sm text-white/80";
-
+const label = "mb-2 block text-sm text-fg/80";
 const field =
-  "w-full border border-white/15 bg-transparent px-3.5 py-3 text-base text-white placeholder:text-white/40 hover:border-white/30 focus:border-[#EF5F17] focus:outline-none focus:ring-1 focus:ring-[#EF5F17]";
+  "w-full border border-fg/15 bg-transparent px-3.5 py-3 text-base text-fg placeholder:text-fg/40 hover:border-fg/30 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand";
 ---
 
 <form
   id="solicitar-presupuesto"
   action={action}
   method="POST"
-  class="form-contacto w-full border-t-2 border-[#EF5F17] bg-white/4 p-6 sm:p-8"
+  class="form-contacto w-full border-t-2 border-brand bg-fg/5 p-6 sm:p-8"
 >
-  <h3 class="mb-6 text-2xl font-semibold tracking-tight text-white">
+  <h3 class="mb-6 text-2xl font-semibold tracking-tight text-fg">
     Solicitar presupuesto
   </h3>
 
   <div class="grid gap-5 sm:grid-cols-2">
     <div>
       <label for="nombre" class={label}>Nombre</label>
-      <input type="text" id="nombre" name="nombre" class={field} placeholder="Tu nombre" autocomplete="name" required />
+      <input type="text" id="nombre" name="nombre" class={field} placeholder="Tu nombre" autocomplete="name" minlength="2" maxlength="100" required />
     </div>
 
     <div>
       <label for="email" class={label}>Correo electrónico</label>
-      <input type="email" id="email" name="email" class={field} placeholder="Tu correo electrónico" autocomplete="email" required />
+      <input type="email" id="email" name="email" class={field} placeholder="Tu correo electrónico" autocomplete="email" maxlength="150" required />
     </div>
 
     <div>
       <label for="telefono" class={label}>Teléfono</label>
-      <input type="tel" id="telefono" name="telefono" inputmode="tel" minlength="9" class={field} placeholder="Tu teléfono" autocomplete="tel" required />
+      <input type="tel" id="telefono" name="telefono" inputmode="tel" minlength="9" maxlength="30" class={field} placeholder="Tu teléfono" autocomplete="tel" required />
     </div>
 
     <div>
       <label for="servicio" class={label}>Servicio</label>
       <div class="relative">
-        <select id="servicio" name="servicio" class={`${field} cursor-pointer appearance-none pr-10 invalid:text-white/40`} required>
+        <select id="servicio" name="servicio" class={`${field} cursor-pointer appearance-none pr-10 invalid:text-fg/40`} required>
           <option value="" disabled selected hidden>Selecciona un servicio</option>
-          {servicios.map((s) => <option value={s} class="bg-[#1c1c1c] text-white">{s}</option>)}
+          {servicios.map((s) => <option value={s} class="bg-bg text-fg">{s}</option>)}
         </select>
-        <svg class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-fg/60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="m5 8 5 5 5-5" />
         </svg>
       </div>
@@ -58,14 +54,14 @@ const field =
 
     <div class="sm:col-span-2">
       <label for="mensaje" class={label}>Cuéntanos tu proyecto</label>
-      <textarea id="mensaje" name="mensaje" rows="5" class={`${field} resize-y`} placeholder="Qué quieres reformar o qué necesita tu edificio..." required></textarea>
+      <textarea id="mensaje" name="mensaje" rows="5" minlength="10" maxlength="3000" class={`${field} resize-y`} placeholder="Qué quieres reformar o qué necesita tu edificio..." required></textarea>
     </div>
   </div>
 
-  <label class="mt-6 flex cursor-pointer items-start gap-3 text-sm text-white/70">
-    <input type="checkbox" name="privacidad" class="mt-0.5 h-4 w-4 shrink-0 accent-[#EF5F17]" required />
+  <label class="mt-6 flex cursor-pointer items-start gap-3 text-sm text-fg/70">
+    <input type="checkbox" name="privacidad" class="mt-0.5 h-4 w-4 shrink-0 accent-brand" required />
     <span>
-      He leído y acepto la <a href="/politica-de-privacidad" class="text-white underline decoration-[#EF5F17] underline-offset-4 hover:text-[#EF5F17]">política de privacidad</a>.
+      He leído y acepto la <a href="/privacy/#privacidad" class="text-fg underline decoration-brand underline-offset-4 hover:text-accent">política de privacidad</a>.
     </span>
   </label>
 
@@ -79,20 +75,20 @@ const field =
   <button
     id="form-enviar"
     type="submit"
-    class="mt-6 w-full bg-[#EF5F17] px-6 py-3.5 text-sm font-semibold text-[#1c1c1c] transition-colors duration-200 hover:bg-white focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto disabled:cursor-not-allowed disabled:opacity-60"
+    class="mt-6 w-full bg-brand px-6 py-3.5 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-fg hover:text-bg focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
   >
     Enviar solicitud ↗
   </button>
 </form>
 
 <style>
-  /* Evita el fondo claro del autocompletado del navegador */
+  /* Evita el fondo claro del autocompletado del navegador, siguiendo el tema */
   .form-contacto input:-webkit-autofill,
   .form-contacto input:-webkit-autofill:focus,
   .form-contacto textarea:-webkit-autofill {
-    -webkit-text-fill-color: #ffffff;
-    box-shadow: 0 0 0 1000px #232323 inset;
-    caret-color: #ffffff;
+    -webkit-text-fill-color: var(--fg);
+    box-shadow: 0 0 0 1000px color-mix(in srgb, var(--fg) 5%, var(--bg)) inset;
+    caret-color: var(--fg);
     transition: background-color 9999s ease-in-out 0s;
   }
 
@@ -104,6 +100,14 @@ const field =
 </style>
 
 <script>
+  // Si llegas con ?servicio=..., deja ese servicio ya elegido en el formulario
+  function preseleccionarServicio() {
+    const select = document.getElementById("servicio") as HTMLSelectElement | null;
+    const valor = new URLSearchParams(location.search).get("servicio");
+    if (!select || !valor) return;
+    if ([...select.options].some((o) => o.value === valor)) select.value = valor;
+  }
+
   function initForm() {
     const form = document.getElementById("solicitar-presupuesto") as HTMLFormElement | null;
     if (!form || form.dataset.bound === "true") return;
@@ -121,17 +125,17 @@ const field =
 
       try {
         const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
-        const data = await res.json().catch(() => null);
+        const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
 
         if (res.ok && data?.ok) {
           form.reset();
-          estado.className = "mt-4 min-h-6 text-sm text-green-500";
+          estado.className = "mt-4 min-h-6 text-sm text-green-700 dark:text-green-400";
           estado.textContent = "¡Solicitud enviada! Te hemos mandado un correo de confirmación.";
         } else {
           throw new Error(data?.error || "No pudimos enviar tu solicitud. Inténtalo de nuevo.");
         }
       } catch (err) {
-        estado.className = "mt-4 min-h-6 text-sm text-red-500";
+        estado.className = "mt-4 min-h-6 text-sm text-red-700 dark:text-red-400";
         estado.textContent = (err as Error).message;
       } finally {
         btn.disabled = false;
@@ -141,5 +145,9 @@ const field =
   }
 
   initForm();
-  document.addEventListener("astro:page-load", initForm);
+  preseleccionarServicio();
+  document.addEventListener("astro:page-load", () => {
+    initForm();
+    preseleccionarServicio();
+  });
 </script>

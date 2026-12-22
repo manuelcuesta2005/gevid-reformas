@@ -2,16 +2,21 @@
 import Layout from "../../layouts/Layout.astro";
 import ContainerServices from "../../components/ContainerServices.astro";
 import ServiceDetail from "../../components/ServiceDetail.astro";
+import CtaBand from "../../components/CtaBand.astro";
 import { servicios } from "../../data/services";
 ---
 
-<Layout>
-  <main class="bg-[#1c1c1c] text-white">
+<Layout
+  title="Servicios: reformas, fachadas y andamios | Gevid Reformas"
+  description="Reformas integrales de viviendas y locales, rehabilitación de fachadas y alquiler y montaje de andamios. Presupuesto sin compromiso."
+>
+  <div class="bg-bg text-fg">
     <ContainerServices />
     <section class="mx-auto max-w-7xl px-6 sm:px-8">
-    {servicios.map((s, i) => (
+      {servicios.map((s, i) => (
         <ServiceDetail servicio={s} invertido={i % 2 === 1} />
-    ))}
+      ))}
     </section>
-  </main>
+    <CtaBand />
+  </div>
 </Layout>

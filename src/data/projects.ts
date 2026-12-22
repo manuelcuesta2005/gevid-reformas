@@ -66,15 +66,15 @@ export const proyectos: Proyecto[] = [
   },
   {
     ref: "GV-2025-021",
-    titulo: "Continuidad entre cocina y salón",
+    titulo: "Un baño renovado al detalle",
     categoria: "reformas",
     ubicacion: "Sant Feliu de Llobregat",
     superficie: "110 m²",
     plazo: "12 semanas",
     anio: 2025,
-    alcance: "Espacios conectados y materiales cálidos",
+    alcance: "Alicatado, sanitarios y plato de ducha",
     imagen: reforma2,
-    alt: "Baño reformado con mueble de lavabo blanco, inodoro suspendido, alicatado blanco y pared de gres con relieve gris",
+    alt: "Baño reformado con mueble de lavabo blanco, inodoro, plato de ducha, alicatado blanco y pared de gres con relieve gris",
   },
   {
     ref: "GV-2024-018",

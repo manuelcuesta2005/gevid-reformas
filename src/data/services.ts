@@ -1,7 +1,7 @@
 import type { ImageMetadata } from "astro";
 import imgReformas from "../assets/photo1.jpeg";
-import imgFachadas from "../assets/photo2.jpeg";
-import imgAndamios from "../assets/photo3.jpeg";
+import imgFachadas from "../assets/rehabilitacion3.jpeg";
+import imgAndamios from "../assets/andamios1.jpeg";
 
 export interface Servicio {
   slug: string;
@@ -54,7 +54,7 @@ export const servicios: Servicio[] = [
       { etiqueta: "Normativa", valor: "CTE · DB-HE" },
     ],
     imagen: imgFachadas,
-    caption: "Imagen ilustrativa del servicio",
+    caption: "Fachada de ladrillo y grandes ventanales",
   },
   {
     slug: "andamios",
@@ -74,6 +74,6 @@ export const servicios: Servicio[] = [
       { etiqueta: "Montaje", valor: "Personal cualificado" },
     ],
     imagen: imgAndamios,
-    caption: "Imagen ilustrativa del servicio",
+    caption: "Andamio montado sobre la fachada de un edificio",
   },
 ];

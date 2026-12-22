@@ -13,22 +13,25 @@ const { servicio: s, invertido = false } = Astro.props;
 
 <article
   id={s.slug}
-  class="grid items-center gap-10 border-t border-white/10 py-16 md:grid-cols-2 md:gap-16 md:py-24"
+  class="grid items-center gap-10 border-t border-fg/10 py-16 md:grid-cols-2 md:gap-16 md:py-24"
 >
   <!-- Imagen -->
   <figure class:list={[invertido && "md:order-2"]}>
     <Image
       src={s.imagen}
       alt={`${s.titulo}: ${s.caption}`}
+      widths={[640, 1024, 1600]}
+      sizes="(min-width: 768px) 50vw, 100vw"
+      quality={85}
       class="aspect-4/3 w-full object-cover"
       loading="lazy"
     />
-    <figcaption class="mt-3 text-xs text-white/40">{s.caption}</figcaption>
+    <figcaption class="mt-3 text-xs text-fg/60">{s.caption}</figcaption>
   </figure>
 
   <!-- Texto -->
   <div>
-    <p class="text-[11px] font-medium uppercase tracking-[0.12em] text-white/50">
+    <p class="text-[11px] font-medium uppercase tracking-[0.12em] text-fg/60">
       {s.eyebrow}
     </p>
 
@@ -36,30 +39,30 @@ const { servicio: s, invertido = false } = Astro.props;
       {s.titulo}
     </h2>
 
-    <p class="mt-5 max-w-xl text-base leading-relaxed text-white/70">
+    <p class="mt-5 max-w-xl text-base leading-relaxed text-fg/70">
       {s.descripcion}
     </p>
 
     <ul class="mt-6 space-y-3">
       {s.puntos.map((p) => (
-        <li class="flex items-center gap-3 text-sm text-white/80">
-          <span class="h-px w-4 shrink-0 bg-[#EF5F17]" aria-hidden="true"></span>
+        <li class="flex items-center gap-3 text-sm text-fg/80">
+          <span class="h-px w-4 shrink-0 bg-brand" aria-hidden="true"></span>
           {p}
         </li>
       ))}
     </ul>
 
     <!-- Ficha técnica -->
-    <dl class="mt-8 grid max-w-xl border-y border-white/10 sm:grid-cols-3">
+    <dl class="mt-8 grid max-w-xl border-y border-fg/10 sm:grid-cols-3">
       {s.ficha.map((f, i) => (
-        <div class:list={["py-4 sm:pr-4", i > 0 && "border-t border-white/10 sm:border-l sm:border-t-0 sm:pl-4"]}>
-          <dt class="text-[11px] uppercase tracking-[0.12em] text-white/40">{f.etiqueta}</dt>
-          <dd class="mt-1.5 text-sm font-medium text-white">{f.valor}</dd>
+        <div class:list={["py-4 sm:pr-4", i > 0 && "border-t border-fg/10 sm:border-l sm:border-t-0 sm:pl-4"]}>
+          <dt class="text-[11px] uppercase tracking-[0.12em] text-fg/60">{f.etiqueta}</dt>
+          <dd class="mt-1.5 text-sm font-medium text-fg">{f.valor}</dd>
         </div>
       ))}
     </dl>
 
-    <p class="mt-6 text-sm text-white/60">{s.cierre}</p>
+    <p class="mt-6 text-sm text-fg/60">{s.cierre}</p>
 
     <ServiceCta servicio={s.titulo} />
   </div>

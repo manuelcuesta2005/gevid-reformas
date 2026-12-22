@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gevidreformas.com/sitemap-index.xml

@@ -12,9 +12,9 @@ const columnas = [
   {
     titulo: "Servicios",
     enlaces: [
-      { texto: "Reformas integrales", href: "/services#reformas-integrales" },
-      { texto: "Rehabilitación de fachadas", href: "/services#rehabilitacion-de-fachadas" },
-      { texto: "Alquiler y montaje de andamios", href: "/services#andamios" },
+      { texto: "Reformas integrales", href: "/services/#reformas-integrales" },
+      { texto: "Rehabilitación de fachadas", href: "/services/#rehabilitacion-de-fachadas" },
+      { texto: "Alquiler y montaje de andamios", href: "/services/#andamios" },
     ],
   },
   {
@@ -28,10 +28,10 @@ const columnas = [
   {
     titulo: "Legal",
     enlaces: [
-      { texto: "Política de privacidad", href: "/privacy#privacidad" },
-      { texto: "Aviso legal", href: "/privacy#aviso-legal" },
-      { texto: "Política de cookies", href: "/privacy#cookies" },
-      { texto: "Términos y condiciones", href: "/privacy#terminos" },
+      { texto: "Política de privacidad", href: "/privacy/#privacidad" },
+      { texto: "Aviso legal", href: "/privacy/#aviso-legal" },
+      { texto: "Política de cookies", href: "/privacy/#cookies" },
+      { texto: "Términos y condiciones", href: "/privacy/#terminos" },
     ],
   },
 ];
@@ -39,76 +39,82 @@ const columnas = [
 const redes = [
   {
     nombre: "Instagram",
-    href: "#",
+    href: empresa.redes.instagram,
     icono: `<svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>`,
   },
   {
     nombre: "Facebook",
-    href: "#",
+    href: empresa.redes.facebook,
     icono: `<svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M13.135 6H15V3h-1.865a4.147 4.147 0 0 0-4.142 4.142V9H7v3h2v9.938h3V12h2.021l.592-3H12V6.591A.6.6 0 0 1 12.592 6h.543Z" clip-rule="evenodd"/></svg>`,
   },
   {
     nombre: "LinkedIn",
-    href: "#",
+    href: empresa.redes.linkedin,
     icono: `<svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>`,
   },
-];
+].filter((r) => r.href);
 
 const enlace =
-  "text-sm text-white/70 underline-offset-4 decoration-[#EF5F17] hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+  "text-sm text-fg/70 underline-offset-4 decoration-brand hover:text-fg hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg";
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-[#1c1c1c] text-white">
+<!-- TODO: quitar data-theme="dark" cuando existan versiones del logo para fondo claro -->
+<footer data-theme="dark" class="bg-bg text-fg">
   <div class="mx-auto w-full max-w-7xl px-6 sm:px-8">
     <!-- Empresa + mapa -->
-    <div class="grid gap-12 border-t border-white/10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20">
+    <div class="grid gap-12 border-t border-fg/10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20">
       <div class="max-w-xl">
         <Image src={IconGevid} alt={empresa.nombre} class="mb-6 w-10" />
         <p class="text-2xl font-semibold leading-snug tracking-tight text-balance sm:text-3xl">
           {empresa.lema}
         </p>
-        <p class="mt-4 text-sm leading-relaxed text-white/70">
-          <strong class="font-medium text-white">{empresa.razonSocial}.</strong>
-          {empresa.descripcion}
+        <p class="mt-4 text-sm leading-relaxed text-fg/70">
+          <strong class="font-medium text-fg">{empresa.razonSocial}</strong>{" "}{empresa.descripcion}
         </p>
 
         <dl class="mt-8 grid gap-4 text-sm">
           <div class="grid grid-cols-[6.5rem_1fr] gap-x-3">
-            <dt class="text-white/50">Dirección</dt>
-            <dd>{empresa.direccion}</dd>
+            <dt class="text-fg/50">Locales</dt>
+            <dd>
+              <span class="block">{empresa.direccion}{empresa.direccion2 && " (principal)"}</span>
+              {empresa.direccion2 && <span class="mt-1 block">{empresa.direccion2}</span>}
+            </dd>
           </div>
           <div class="grid grid-cols-[6.5rem_1fr] gap-x-3">
-            <dt class="text-white/50">Teléfono</dt>
-            <dd><a href={empresa.telefonoHref} class="hover:text-[#EF5F17]">{empresa.telefono}</a></dd>
+            <dt class="text-fg/50">Teléfono</dt>
+            <dd><a href={empresa.telefonoHref} class="hover:text-accent">{empresa.telefono}</a></dd>
           </div>
           <div class="grid grid-cols-[6.5rem_1fr] gap-x-3">
-            <dt class="text-white/50">Correo</dt>
-            <dd class="break-all"><a href={`mailto:${empresa.email}`} class="hover:text-[#EF5F17]">{empresa.email}</a></dd>
+            <dt class="text-fg/50">Correo</dt>
+            <dd class="break-all"><a href={`mailto:${empresa.email}`} class="hover:text-accent">{empresa.email}</a></dd>
           </div>
           <div class="grid grid-cols-[6.5rem_1fr] gap-x-3">
-            <dt class="text-white/50">Horario</dt>
+            <dt class="text-fg/50">Horario</dt>
             <dd>{empresa.horario}</dd>
           </div>
         </dl>
       </div>
 
       <div class="flex flex-col">
-        <div class="mapa relative min-h-64 flex-1 overflow-hidden bg-white/5 aspect-4/3 sm:aspect-video lg:aspect-auto">
-          <iframe
-            title={`Ubicación de ${empresa.nombre} en Google Maps`}
-            src={mapaSrc}
-            class="absolute inset-0 h-full w-full border-0 filter-[grayscale(1)_invert(.92)_contrast(.9)]"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
+        <div class="mapa relative min-h-64 flex-1 overflow-hidden bg-fg/5 aspect-4/3 sm:aspect-video lg:aspect-auto">
+          <!-- Google Maps solo se carga si el usuario lo pide: así no hay cookies de terceros sin permiso -->
+          <button
+            type="button"
+            data-mapa-src={mapaSrc}
+            data-mapa-titulo={`Ubicación de ${empresa.nombre} en Google Maps`}
+            class="absolute inset-0 flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 px-6 text-center transition-colors hover:bg-fg/5 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-fg"
+          >
+            <span class="text-base font-semibold text-fg">Ver mapa</span>
+            <span class="text-sm text-fg/70">{empresa.direccion}</span>
+            <span class="text-xs text-fg/60">Al abrirlo se carga Google Maps, que puede usar cookies.</span>
+          </button>
         </div>
         <a
           href={comoLlegar}
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-3 inline-block self-start text-sm font-medium text-[#EF5F17] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          class="mt-3 inline-block self-start text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"
         >
           Cómo llegar ↗
         </a>
@@ -116,10 +122,10 @@ const year = new Date().getFullYear();
     </div>
 
     <!-- Enlaces -->
-    <nav aria-label="Pie de página" class="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 py-12 sm:grid-cols-3">
+    <nav aria-label="Pie de página" class="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-fg/10 py-12 sm:grid-cols-3">
       {columnas.map((col) => (
         <div>
-          <h2 class="mb-5 text-sm font-semibold text-[#EF5F17]">{col.titulo}</h2>
+          <h2 class="mb-5 text-sm font-semibold text-accent">{col.titulo}</h2>
           <ul class="grid gap-3">
             {col.enlaces.map((e) => (
               <li><a href={e.href} class={enlace}>{e.texto}</a></li>
@@ -130,7 +136,7 @@ const year = new Date().getFullYear();
     </nav>
 
     <!-- Barra inferior -->
-    <div class="flex flex-col gap-5 border-t border-white/10 py-6 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
+    <div class="flex flex-col gap-5 border-t border-fg/10 py-6 text-sm text-fg/60 md:flex-row md:items-center md:justify-between">
       <p>
         © {year} {empresa.razonSocial} Todos los derechos reservados.
         <span class="block sm:ml-2 sm:inline">{empresa.cif}</span>
@@ -138,7 +144,7 @@ const year = new Date().getFullYear();
       <ul class="flex items-center gap-5">
         {redes.map((r) => (
           <li>
-            <a href={r.href} class="block text-white/70 transition-colors hover:text-[#EF5F17] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            <a href={r.href} class="block text-fg/70 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg">
               <Fragment set:html={r.icono} />
               <span class="sr-only">{r.nombre}</span>
             </a>
@@ -163,3 +169,26 @@ const year = new Date().getFullYear();
     pointer-events: none;
   }
 </style>
+
+<script>
+  function initMapa() {
+    const btn = document.querySelector<HTMLButtonElement>("button[data-mapa-src]");
+    if (!btn || btn.dataset.bound === "true") return;
+    btn.dataset.bound = "true";
+
+    btn.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = btn.dataset.mapaSrc!;
+      iframe.title = btn.dataset.mapaTitulo!;
+      iframe.className =
+        "absolute inset-0 h-full w-full border-0 filter-[grayscale(1)_contrast(.9)] dark:filter-[grayscale(1)_invert(.92)_contrast(.9)]";
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      iframe.allowFullscreen = true;
+      btn.replaceWith(iframe);
+      iframe.focus();
+    });
+  }
+
+  initMapa();
+  document.addEventListener("astro:page-load", initMapa);
+</script>

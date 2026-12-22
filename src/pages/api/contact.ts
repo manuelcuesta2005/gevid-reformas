@@ -2,15 +2,11 @@ import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
 import { Resend } from "resend";
 import { emailParaEmpresa, emailParaCliente, type Solicitud } from "../../data/emails";
+import { servicios } from "../../data/services";
 
 export const prerender = false;
 
-const SERVICIOS = [
-  "Reformas integrales",
-  "Rehabilitación de fachadas",
-  "Alquiler y montaje de andamios",
-  "Otro",
-];
+const SERVICIOS = [...servicios.map((s) => s.titulo), "Otro"];
 
 const json = (body: object, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -20,6 +16,13 @@ const json = (body: object, status = 200) =>
 
 export const POST: APIRoute = async ({ request }) => {
   try {
+    // Límite por IP (ver "ratelimits" en wrangler.jsonc)
+    const ip = request.headers.get("CF-Connecting-IP") ?? "local";
+    const { success } = await env.CONTACT_LIMITER.limit({ key: ip });
+    if (!success) {
+      return json({ ok: false, error: "Has enviado varias solicitudes seguidas. Espera un minuto e inténtalo de nuevo." }, 429);
+    }
+
     const resend = new Resend(env.RESEND_API_KEY);
 
     const form = await request.formData();

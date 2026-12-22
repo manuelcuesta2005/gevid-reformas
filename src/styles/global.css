@@ -1,5 +1,67 @@
 @import "tailwindcss";
-body {
-    font-family: 'Kumbh Sans', sans-serif;
+@import "@fontsource-variable/kumbh-sans";
+
+/* Variante dark basada en el atributo data-theme */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Tema claro */
+:root {
+  --bg: #fafaf9;          /* fondo principal */
+  --deep: #f0efec;        /* secciones alternas (hoy #141414) */
+  --fg: #1c1c1c;          /* texto y líneas */
+  --accent: #c2410c;      /* naranja para TEXTO sobre fondo claro (más contraste) */
+  --inverse: #1c1c1c;     /* franja de cifras: hoy blanca, en claro se invierte */
+  --on-inverse: #ffffff;
+  color-scheme: light;
 }
 
+/* Tema oscuro (el aspecto actual) */
+[data-theme="dark"] {
+  --bg: #1c1c1c;
+  --deep: #141414;
+  --fg: #ffffff;
+  --accent: #ef5f17;
+  --inverse: #ffffff;
+  --on-inverse: #1c1c1c;
+  color-scheme: dark;
+}
+
+/* Utilidades: bg-bg, bg-deep, text-fg, text-accent, bg-inverse, text-on-inverse */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-deep: var(--deep);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+}
+
+/* Colores que NO cambian con el tema: bg-brand (botones) y text-ink (texto sobre el naranja) */
+@theme {
+  --color-brand: #ef5f17;
+  --color-ink: #1c1c1c;
+}
+
+body {
+  font-family: 'Kumbh Sans Variable', sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* Transición fluida SOLO mientras se cambia de tema */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 300ms ease, color 300ms ease,
+    border-color 300ms ease, fill 300ms ease, stroke 300ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: none !important;
+  }
+}

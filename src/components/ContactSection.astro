@@ -1,24 +1,30 @@
 ---
 import FormContact from "./FormContact.astro";
+import { empresa } from "../data/enterprise";
 ---
 
-<section id="contacto" class="w-full bg-[#1c1c1c] px-6 py-16 text-white sm:px-8 md:py-24">
-  <div class="mx-auto grid max-w-6xl gap-12 border-t border-[#EF5F17]/60 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-16 lg:pt-16">
+<section id="contacto" class="w-full bg-bg px-6 py-16 text-fg sm:px-8 md:py-24">
+  <div class="mx-auto grid max-w-6xl gap-12 border-t border-brand/60 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-16 lg:pt-16">
     <!-- Texto -->
     <div class="max-w-xl">
-      <p class="text-sm font-medium text-[#EF5F17]">Hablemos de tu proyecto</p>
+      <p class="text-sm font-medium text-accent">Hablemos de tu proyecto</p>
 
       <h2 class="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl">
         Toda gran reforma empieza con una conversación.
       </h2>
 
-      <p class="mt-6 text-base leading-relaxed text-white/70">
+      <p class="mt-6 text-base leading-relaxed text-fg/70">
         Cuéntanos qué necesitas y te responderemos con una propuesta clara.
         Solicita tu presupuesto directamente, sin registrarte en ningún área de clientes.
       </p>
 
-      <a href="https://api.whatsapp.com/send?phone=+34613817150" class="mt-6 inline-block text-sm font-medium text-[#EF5F17] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-        Contactar con Gevid ↗
+      <a
+        href={empresa.whatsappHref}
+        target="_blank"
+        rel="noopener"
+        class="mt-6 inline-block text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"
+      >
+        Escribir por WhatsApp ↗
       </a>
     </div>
     <!-- Formulario -->
