@@ -1,45 +1,42 @@
 ---
 import { Image } from "astro:assets";
-import Photo1 from "../assets/photo1.jpeg";
-import Photo2 from "../assets/photo2.jpeg";
-import Photo3 from "../assets/photo3.jpeg";
+import fotoReformas from "../assets/photo2.jpeg";
+import fotoFachadas from "../assets/proyectos/hero-fachada.jpg";
+import fotoAndamios from "../assets/proyectos/andamio-fachada.jpg";
 import { empresa } from "../data/enterprise";
 
-const photos = [
-  { src: Photo1, alt: "Baño reformado con azulejo blanco biselado, bañera y lavabo de pie" },
-  { src: Photo2, alt: "Cocina abierta al salón con encimera de azulejo blanco, suelo de madera y lámparas colgantes" },
-  { src: Photo3, alt: "Habitación reformada con suelo de madera y ventanal en esquina con salida a la terraza" },
+// Una imagen por servicio; "posicion" es la parte de la foto que se prioriza al recortar
+const slides = [
+  { servicio: "Reformas integrales", src: fotoReformas, posicion: "50% 50%", alt: "Cocina abierta al salón con encimera de azulejo blanco, suelo de madera y lámparas colgantes" },
+  { servicio: "Fachadas", src: fotoFachadas, posicion: "60% 45%", alt: "Edificio industrial rehabilitado con grandes ventanales y fachada de ladrillo" },
+  { servicio: "Andamios", src: fotoAndamios, posicion: "50% 45%", alt: "Andamio de varias alturas montado sobre la fachada de un edificio" },
 ];
 ---
 
 <section class="relative isolate w-full overflow-hidden border-b-4 border-brand bg-ink">
   <!-- Fondo: fotos + degradado -->
   <div id="hero-carousel" class="absolute inset-0 -z-10">
-    {photos.map((photo, i) => (
-      <div
-        data-carousel-item
-        class:list={[
-          "absolute inset-0 transition-opacity duration-1000 ease-in-out",
-          i === 0 ? "opacity-100" : "opacity-0",
-        ]}
-      >
+    {slides.map((s, i) => (
+      <div data-slide class:list={["slide absolute inset-0", i === 0 ? "activa" : "hidden"]}>
         <Image
-          src={photo.src}
-          alt={photo.alt}
-          widths={[640, 1024, 1600]}
+          src={s.src}
+          alt={s.alt}
+          widths={[640, 900, 1200, 1600]}
           sizes="100vw"
-          quality={85}
+          quality={70}
           loading={i === 0 ? "eager" : "lazy"}
           fetchpriority={i === 0 ? "high" : undefined}
           class="h-full w-full object-cover"
+          style={`object-position:${s.posicion}`}
         />
       </div>
     ))}
     <div class="absolute inset-0 bg-linear-to-t from-black/85 via-black/60 to-black/30 md:bg-linear-to-r md:from-black/85 md:via-black/55 md:to-black/10"></div>
+    <div class="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-black/80 to-transparent"></div>
   </div>
 
   <!-- Contenido -->
-  <div class="mx-auto flex min-h-[78svh] max-w-7xl items-center px-6 py-20 sm:px-8 md:min-h-[85svh]">
+  <div class="mx-auto flex min-h-[78svh] max-w-7xl items-center px-6 pb-28 pt-16 sm:px-8 md:min-h-[calc(100svh-5rem-4px)] md:pb-20 md:pt-10">
     <div class="max-w-2xl text-white">
       <p class="text-sm font-medium text-white/80">
         Reformas, fachadas y andamios en Molins de Rei, Cornellà y alrededores
@@ -67,25 +64,99 @@ const photos = [
       <p class="mt-6 text-sm text-white/70">Presupuesto sin compromiso · Respuesta en 24-48 h</p>
     </div>
   </div>
+
+  <!-- Selector de servicio: muestra qué foto se ve y permite cambiarla -->
+  <div id="hero-selector" role="group" aria-label="Fotos de nuestros servicios" class="absolute inset-x-0 bottom-0 mx-auto flex max-w-7xl gap-3 px-6 pb-5 sm:px-8 md:justify-end md:gap-5">
+    {slides.map((s, i) => (
+      <button
+        type="button"
+        aria-pressed={i === 0 ? "true" : "false"}
+        class="selector flex-1 pt-2 text-left text-xs font-medium text-white/75 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white aria-pressed:text-white sm:text-sm md:w-40 md:flex-none"
+      >
+        <span class="mb-2 block h-0.5 overflow-hidden bg-white/30" aria-hidden="true"><span class="barra block h-full bg-brand"></span></span>
+        {s.servicio}
+      </button>
+    ))}
+  </div>
 </section>
 
-<script>
-  let timer: number | undefined;
+<style>
+  .slide {
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+  }
+  .slide.activa {
+    opacity: 1;
+  }
+  .barra {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .selector[aria-pressed="true"] .barra {
+    transform: none;
+  }
 
+  @media (prefers-reduced-motion: no-preference) {
+    /* Acercamiento lento de la foto visible */
+    .slide img {
+      transform: scale(1.07);
+      transition: transform 7s ease-out;
+    }
+    .slide.activa img {
+      transform: none;
+    }
+    /* La barra marca cuánto falta para la siguiente foto y es la que hace avanzar el carrusel */
+    #hero-selector.auto .selector[aria-pressed="true"] .barra {
+      animation: avance 6s linear;
+    }
+    #hero-selector.auto:is(:hover, :focus-within) .barra {
+      animation-play-state: paused !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide {
+      transition: none;
+    }
+  }
+  @keyframes avance {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+</style>
+
+<script>
   function setupHero() {
     const root = document.getElementById("hero-carousel");
-    if (!root) return;
-    const items = root.querySelectorAll<HTMLElement>("[data-carousel-item]");
-    if (items.length < 2) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const selector = document.getElementById("hero-selector");
+    if (!root || !selector || selector.dataset.bound === "true") return;
+    selector.dataset.bound = "true";
 
-    clearInterval(timer);
-    let current = 0;
-    timer = window.setInterval(() => {
-      items[current].classList.replace("opacity-100", "opacity-0");
-      current = (current + 1) % items.length;
-      items[current].classList.replace("opacity-0", "opacity-100");
-    }, 5000);
+    const slides = [...root.querySelectorAll<HTMLElement>("[data-slide]")];
+    const botones = [...selector.querySelectorAll<HTMLButtonElement>("button")];
+    let actual = 0;
+
+    const mostrar = (i: number) => {
+      actual = i;
+      slides.forEach((s, n) => s.classList.toggle("activa", n === i));
+      botones.forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+    };
+
+    botones.forEach((b, i) =>
+      b.addEventListener("click", () => {
+        selector.classList.remove("auto"); // si el usuario elige, deja de avanzar solo
+        mostrar(i);
+      })
+    );
+    selector.addEventListener("animationend", () => mostrar((actual + 1) % slides.length));
+
+    // El resto de fotos se descarga después de cargar la página, para no retrasar la primera
+    const activar = async () => {
+      slides.forEach((s) => s.classList.remove("hidden"));
+      await Promise.allSettled(slides.map((s) => s.querySelector("img")!.decode()));
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) selector.classList.add("auto");
+    };
+    if (document.readyState === "complete") activar();
+    else window.addEventListener("load", activar, { once: true });
   }
 
   setupHero();

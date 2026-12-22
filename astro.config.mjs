@@ -20,7 +20,7 @@ export default defineConfig({
       PUBLIC_EMPRESA_CIF: dato(),
       PUBLIC_EMPRESA_DIRECCION: dato(),
       PUBLIC_EMPRESA_TELEFONO: dato(),
-      PUBLIC_EMPRESA_EMAIL: dato(),
+      PUBLIC_EMPRESA_EMAIL: dato(true),
       PUBLIC_EMPRESA_DIRECCION2: dato(true),
       PUBLIC_EMPRESA_REGISTRO: dato(true),
     },

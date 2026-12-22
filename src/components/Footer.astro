@@ -1,12 +1,18 @@
 ---
 import { Image } from "astro:assets";
 import IconGevid from "../assets/icon2-gevid.png";
+// Mapas propios (cartografía del IGN): se ven sin cargar nada de terceros.
+// Si cambia una dirección hay que generar de nuevo su imagen.
+import mapaPrincipal from "../assets/mapa-principal.png";
+import mapaLocal2 from "../assets/mapa-local2.png";
 import { empresa } from "../data/enterprise";
 
-const mapaSrc =
-  empresa.mapaEmbed ||
-  `https://www.google.com/maps?q=${encodeURIComponent(empresa.direccion)}&output=embed`;
-const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(empresa.direccion)}`;
+const locales = [
+  { nombre: "Local principal", direccion: empresa.direccion, mapa: mapaPrincipal },
+  { nombre: "Local 2", direccion: empresa.direccion2, mapa: mapaLocal2 },
+].filter((l) => l.direccion);
+const embed = (d: string) => `https://www.google.com/maps?q=${encodeURIComponent(d)}&output=embed`;
+const ruta = (d: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(d)}`;
 
 const columnas = [
   {
@@ -47,11 +53,6 @@ const redes = [
     href: empresa.redes.facebook,
     icono: `<svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M13.135 6H15V3h-1.865a4.147 4.147 0 0 0-4.142 4.142V9H7v3h2v9.938h3V12h2.021l.592-3H12V6.591A.6.6 0 0 1 12.592 6h.543Z" clip-rule="evenodd"/></svg>`,
   },
-  {
-    nombre: "LinkedIn",
-    href: empresa.redes.linkedin,
-    icono: `<svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>`,
-  },
 ].filter((r) => r.href);
 
 const enlace =
@@ -65,7 +66,7 @@ const year = new Date().getFullYear();
     <!-- Empresa + mapa -->
     <div class="grid gap-12 border-t border-fg/10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20">
       <div class="max-w-xl">
-        <Image src={IconGevid} alt={empresa.nombre} class="mb-6 w-10" />
+        <Image src={IconGevid} alt={empresa.nombre} width={96} class="mb-6 w-10" />
         <p class="text-2xl font-semibold leading-snug tracking-tight text-balance sm:text-3xl">
           {empresa.lema}
         </p>
@@ -74,21 +75,32 @@ const year = new Date().getFullYear();
         </p>
 
         <dl class="mt-8 grid gap-4 text-sm">
-          <div class="grid grid-cols-[6.5rem_1fr] gap-x-3">
-            <dt class="text-fg/50">Locales</dt>
-            <dd>
-              <span class="block">{empresa.direccion}{empresa.direccion2 && " (principal)"}</span>
-              {empresa.direccion2 && <span class="mt-1 block">{empresa.direccion2}</span>}
-            </dd>
-          </div>
+          {locales.map((l, i) => (
+            <div class="grid grid-cols-[6.5rem_1fr] gap-x-3">
+              <dt class="text-fg/50">{l.nombre}</dt>
+              <dd>
+                <button
+                  type="button"
+                  data-local={i}
+                  aria-pressed={i === 0 ? "true" : "false"}
+                  aria-controls="mapa-locales"
+                  class="cursor-pointer text-left underline decoration-fg/30 underline-offset-4 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg aria-pressed:text-accent aria-pressed:decoration-brand"
+                >
+                  {l.direccion}
+                </button>
+              </dd>
+            </div>
+          ))}
           <div class="grid grid-cols-[6.5rem_1fr] gap-x-3">
             <dt class="text-fg/50">Teléfono</dt>
             <dd><a href={empresa.telefonoHref} class="hover:text-accent">{empresa.telefono}</a></dd>
           </div>
-          <div class="grid grid-cols-[6.5rem_1fr] gap-x-3">
-            <dt class="text-fg/50">Correo</dt>
-            <dd class="break-all"><a href={`mailto:${empresa.email}`} class="hover:text-accent">{empresa.email}</a></dd>
-          </div>
+          {empresa.email && (
+            <div class="grid grid-cols-[6.5rem_1fr] gap-x-3">
+              <dt class="text-fg/50">Correo</dt>
+              <dd class="break-all"><a href={`mailto:${empresa.email}`} class="hover:text-accent">{empresa.email}</a></dd>
+            </div>
+          )}
           <div class="grid grid-cols-[6.5rem_1fr] gap-x-3">
             <dt class="text-fg/50">Horario</dt>
             <dd>{empresa.horario}</dd>
@@ -96,28 +108,46 @@ const year = new Date().getFullYear();
         </dl>
       </div>
 
-      <div class="flex flex-col">
-        <div class="mapa relative min-h-64 flex-1 overflow-hidden bg-fg/5 aspect-4/3 sm:aspect-video lg:aspect-auto">
-          <!-- Google Maps solo se carga si el usuario lo pide: así no hay cookies de terceros sin permiso -->
-          <button
-            type="button"
-            data-mapa-src={mapaSrc}
-            data-mapa-titulo={`Ubicación de ${empresa.nombre} en Google Maps`}
-            class="absolute inset-0 flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 px-6 text-center transition-colors hover:bg-fg/5 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-fg"
-          >
-            <span class="text-base font-semibold text-fg">Ver mapa</span>
-            <span class="text-sm text-fg/70">{empresa.direccion}</span>
-            <span class="text-xs text-fg/60">Al abrirlo se carga Google Maps, que puede usar cookies.</span>
-          </button>
-        </div>
-        <a
-          href={comoLlegar}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-3 inline-block self-start text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"
-        >
-          Cómo llegar ↗
-        </a>
+      <div id="mapa-locales" class="flex flex-col">
+        {locales.map((l, i) => (
+          <div data-panel={i} class:list={["flex flex-1 flex-col", i > 0 && "hidden"]}>
+            <div class="mapa relative min-h-64 flex-1 overflow-hidden bg-fg/5 aspect-4/3 sm:aspect-video lg:aspect-auto">
+              <Image
+                src={l.mapa}
+                alt={`Mapa de ${l.nombre.toLowerCase()}: ${l.direccion}`}
+                widths={[600, 880]}
+                sizes="(min-width: 1280px) 576px, (min-width: 1024px) 46vw, 90vw"
+                quality={70}
+                loading="lazy"
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+              <svg class="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-full text-brand drop-shadow-lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12 24S3.5 14.6 3.5 8.5a8.5 8.5 0 0 1 17 0C20.5 14.6 12 24 12 24Zm0-12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" clip-rule="evenodd" />
+              </svg>
+              <p class="absolute left-3 top-3 bg-ink/90 px-3 py-1.5 text-sm font-medium text-white">{l.nombre}</p>
+              <p class="absolute bottom-0 left-0 bg-ink/80 px-2 py-1 text-[11px] text-white/80">© Instituto Geográfico Nacional</p>
+            </div>
+            <div class="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-sm">
+              <a
+                href={ruta(l.direccion)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"
+              >
+                Cómo llegar ↗
+              </a>
+              <!-- Google Maps solo se carga si el usuario lo pide: así no hay cookies de terceros sin permiso -->
+              <button
+                type="button"
+                data-mapa-src={embed(l.direccion)}
+                data-mapa-titulo={`${l.nombre} de ${empresa.nombre} en Google Maps`}
+                class="cursor-pointer text-left text-fg/70 underline-offset-4 hover:text-fg hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"
+              >
+                Abrir mapa interactivo <span class="text-xs">(Google Maps, puede usar cookies)</span>
+              </button>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
 
@@ -172,21 +202,39 @@ const year = new Date().getFullYear();
 
 <script>
   function initMapa() {
-    const btn = document.querySelector<HTMLButtonElement>("button[data-mapa-src]");
-    if (!btn || btn.dataset.bound === "true") return;
-    btn.dataset.bound = "true";
+    const caja = document.getElementById("mapa-locales");
+    if (!caja || caja.dataset.bound === "true") return;
+    caja.dataset.bound = "true";
 
-    btn.addEventListener("click", () => {
-      const iframe = document.createElement("iframe");
-      iframe.src = btn.dataset.mapaSrc!;
-      iframe.title = btn.dataset.mapaTitulo!;
-      iframe.className =
-        "absolute inset-0 h-full w-full border-0 filter-[grayscale(1)_contrast(.9)] dark:filter-[grayscale(1)_invert(.92)_contrast(.9)]";
-      iframe.referrerPolicy = "no-referrer-when-downgrade";
-      iframe.allowFullscreen = true;
-      btn.replaceWith(iframe);
-      iframe.focus();
-    });
+    const paneles = caja.querySelectorAll<HTMLElement>("[data-panel]");
+    const locales = document.querySelectorAll<HTMLButtonElement>("button[data-local]");
+
+    locales.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        locales.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        paneles.forEach((p) => p.classList.toggle("hidden", p.dataset.panel !== btn.dataset.local));
+        // En móvil el mapa queda más abajo: lo acerca si no se ve
+        caja.scrollIntoView({
+          block: "nearest",
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        });
+      })
+    );
+
+    caja.querySelectorAll<HTMLButtonElement>("button[data-mapa-src]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = btn.dataset.mapaSrc!;
+        iframe.title = btn.dataset.mapaTitulo!;
+        iframe.className =
+          "absolute inset-0 h-full w-full border-0 filter-[grayscale(1)_invert(.92)_contrast(.9)]";
+        iframe.referrerPolicy = "no-referrer-when-downgrade";
+        iframe.allowFullscreen = true;
+        btn.closest("[data-panel]")!.querySelector(".mapa")!.replaceChildren(iframe);
+        btn.remove();
+        iframe.focus();
+      })
+    );
   }
 
   initMapa();

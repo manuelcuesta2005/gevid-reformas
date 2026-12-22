@@ -10,7 +10,7 @@ const { action = "/api/contact" } = Astro.props;
 const servicios = [...listaServicios.map((s) => s.titulo), "Otro"];
 const label = "mb-2 block text-sm text-fg/80";
 const field =
-  "w-full border border-fg/15 bg-transparent px-3.5 py-3 text-base text-fg placeholder:text-fg/40 hover:border-fg/30 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand";
+  "w-full border border-fg/15 bg-transparent px-3.5 py-3 text-base text-fg placeholder:text-fg/60 hover:border-fg/30 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand";
 ---
 
 <form
@@ -42,7 +42,7 @@ const field =
     <div>
       <label for="servicio" class={label}>Servicio</label>
       <div class="relative">
-        <select id="servicio" name="servicio" class={`${field} cursor-pointer appearance-none pr-10 invalid:text-fg/40`} required>
+        <select id="servicio" name="servicio" class={`${field} cursor-pointer appearance-none pr-10 invalid:text-fg/65`} required>
           <option value="" disabled selected hidden>Selecciona un servicio</option>
           {servicios.map((s) => <option value={s} class="bg-bg text-fg">{s}</option>)}
         </select>

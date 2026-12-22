@@ -2,37 +2,55 @@
 import { Image } from "astro:assets";
 import type { Proyecto } from "../data/projects";
 import { etiquetas, servicioPorCategoria } from "../data/projects";
-import { servicios } from "../data/services";
 
 interface Props {
   proyecto: Proyecto;
 }
 const { proyecto: p } = Astro.props;
 
-const servicio = servicios.find((s) => s.slug === servicioPorCategoria[p.categoria]);
-const href = servicio
-  ? `/?servicio=${encodeURIComponent(servicio.titulo)}#solicitar-presupuesto`
-  : "/#solicitar-presupuesto";
+const href = `/?servicio=${encodeURIComponent(servicioPorCategoria[p.categoria])}#solicitar-presupuesto`;
+const datos = [p.superficie, p.plazo, p.anio].filter(Boolean).join(" · ");
+const fotos = p.previa
+  ? [p.previa, { ...p.foto, etiqueta: "Después" }]
+  : [{ ...p.foto, etiqueta: "" }];
+const doble = fotos.length === 2;
 ---
 
 <article class="group flex h-full flex-col overflow-hidden border border-fg/10 bg-fg/5">
-  <div class="aspect-4/3 overflow-hidden">
-    <Image
-      src={p.imagen}
-      alt={p.alt}
-      widths={[480, 800, 1200]}
-      quality={85}
-      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-      loading="lazy"
-      class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
-    />
+  <div class:list={["grid aspect-4/3 gap-0.5 overflow-hidden", doble && "grid-cols-2"]}>
+    {fotos.map((f) => (
+      <div class="relative min-h-0 overflow-hidden">
+        <Image
+          src={f.imagen}
+          alt={f.etiqueta ? `${f.etiqueta}: ${f.alt}` : f.alt}
+          widths={doble ? [240, 400, 600] : [400, 800, 1200]}
+          sizes={doble
+            ? "(min-width: 1280px) 200px, (min-width: 1024px) 16vw, (min-width: 640px) 24vw, 45vw"
+            : "(min-width: 1280px) 400px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 90vw"}
+          quality={75}
+          loading="lazy"
+          class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
+        />
+        {f.etiqueta && (
+          <span
+            aria-hidden="true"
+            class:list={[
+              "absolute bottom-2 left-2 px-2 py-1 text-xs font-semibold",
+              f.etiqueta === "Después" ? "bg-brand text-ink" : "bg-ink/85 text-white",
+            ]}
+          >
+            {f.etiqueta}
+          </span>
+        )}
+      </div>
+    ))}
   </div>
 
   <div class="flex flex-1 flex-col p-5 sm:p-6">
-    <p class="text-sm text-fg/60">{etiquetas[p.categoria]} · {p.ubicacion}</p>
-    <h3 class="mt-2 text-xl font-medium leading-snug tracking-tight text-fg">{p.titulo}</h3>
+    <p class="text-sm text-fg/60">{[etiquetas[p.categoria], p.ubicacion].filter(Boolean).join(" · ")}</p>
+    <h2 class="mt-2 text-xl font-medium leading-snug tracking-tight text-fg">{p.titulo}</h2>
     <p class="mt-2 text-sm leading-relaxed text-fg/70">{p.alcance}</p>
-    <p class="mt-4 text-sm text-fg/60">{p.superficie} · {p.plazo} · {p.anio}</p>
+    {datos && <p class="mt-4 text-sm text-fg/60">{datos}</p>}
 
     <a
       href={href}

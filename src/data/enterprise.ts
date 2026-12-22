@@ -31,9 +31,12 @@ export const empresa = {
   whatsappHref: `https://wa.me/${TEL.replace("+", "")}?text=${encodeURIComponent(
     "Hola, quiero pedir un presupuesto"
   )}`,
-  email: PUBLIC_EMPRESA_EMAIL,
+  email: PUBLIC_EMPRESA_EMAIL ?? "",
   horario: "Lunes a viernes, de 8:00 a 19:00",
-  mapaEmbed: "",
-  // Pega aquí la URL de cada perfil; los que estén vacíos no se muestran en el pie
-  redes: { instagram: "", facebook: "", linkedin: "" },
+  // REDES SOCIALES: pega entre las comillas el enlace completo de cada perfil, por ejemplo
+  // "https://www.instagram.com/nombre-del-perfil/". Mientras esté vacío, su icono no se muestra.
+  redes: {
+    instagram: "",
+    facebook: "",
+  },
 };

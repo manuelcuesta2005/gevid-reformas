@@ -8,7 +8,9 @@ const empresa = {
   nombreComercial: "Gevid Reformas",
   dominio: "gevidreformas.com",
 };
-const actualizacion = "21 de diciembre de 2026";
+// Mientras no haya correo, las gestiones de privacidad se dirigen al domicilio
+const contacto = empresa.email || `nuestro domicilio (${empresa.direccion})`;
+const actualizacion = "22 de diciembre de 2026";
 
 const secciones = [
   { id: "aviso-legal", titulo: "Aviso legal" },
@@ -22,7 +24,7 @@ const section =
 const h2 = "mb-6 text-3xl font-normal text-accent";
 const h3 = "mb-2 mt-8 text-lg font-medium";
 const p = "mb-4 max-w-[70ch] leading-7 text-fg/80";
-const a = "text-accent underline-offset-4 hover:underline";
+const a = "text-accent underline underline-offset-4 hover:no-underline";
 const tableWrap = "my-5 overflow-x-auto border border-fg/15";
 const table = "w-full min-w-[560px] border-collapse bg-fg/5 text-[15px]";
 const th = "px-4 py-3 text-left align-top font-normal text-fg/60";
@@ -76,7 +78,7 @@ const dlRow =
               <div class={dlRow}><dt class="text-[#9a958e]">CIF</dt><dd>{empresa.cif}</dd></div>
               <div class={dlRow}><dt class="text-[#9a958e]">Domicilio</dt><dd>{empresa.direccion}</dd></div>
               {empresa.registro && <div class={dlRow}><dt class="text-[#9a958e]">Inscripción</dt><dd>{empresa.registro}</dd></div>}
-              <div class={dlRow}><dt class="text-[#9a958e]">Correo electrónico</dt><dd>{empresa.email}</dd></div>
+              {empresa.email && <div class={dlRow}><dt class="text-[#9a958e]">Correo electrónico</dt><dd>{empresa.email}</dd></div>}
               <div class={dlRow}><dt class="text-[#9a958e]">Teléfono</dt><dd>{empresa.telefono}</dd></div>
             </dl>
 
@@ -130,7 +132,7 @@ const dlRow =
             <h3 class={h3}>1. Responsable del tratamiento</h3>
             <p class={p}>
               {empresa.razonSocial}, CIF {empresa.cif}, con domicilio en {empresa.direccion}. Contacto
-              para asuntos de privacidad: {empresa.email}.
+              para asuntos de privacidad: {contacto}.
             </p>
 
             <h3 class={h3}>2. Qué datos tratamos, para qué y con qué base legal</h3>
@@ -188,7 +190,7 @@ const dlRow =
             <p class={p}>
               Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del
               tratamiento y portabilidad, así como retirar tu consentimiento en cualquier momento,
-              escribiendo a {empresa.email} e indicando el derecho que ejerces y una copia de tu
+              escribiendo a {contacto} e indicando el derecho que ejerces y una copia de tu
               documento identificativo. Responderemos en el plazo máximo de un mes.
             </p>
             <p class={p}>
@@ -239,9 +241,9 @@ const dlRow =
                   </tr>
                   <tr>
                     <td class={td}>De terceros (Google Maps)</td>
-                    <td class={td}>Mostrar el mapa de ubicación. Solo se carga si pulsas «Ver mapa»</td>
+                    <td class={td}>Mostrar el mapa interactivo. Solo se carga si pulsas «Abrir mapa interactivo»</td>
                     <td class={td}>Según la política de Google</td>
-                    <td class={td}>Necesario: lo das al pulsar «Ver mapa»</td>
+                    <td class={td}>Necesario: lo das al pulsar «Abrir mapa interactivo»</td>
                   </tr>
                 </tbody>
               </table>
@@ -254,12 +256,12 @@ const dlRow =
             <p class={p}>
               Puedes bloquear o eliminar las cookies y los datos guardados desde la configuración de tu
               navegador (Chrome, Firefox, Safari, Edge, Brave). Si no quieres cookies de Google Maps,
-              basta con no abrir el mapa.
+              basta con no abrir el mapa interactivo.
             </p>
 
             <h3 class={h3}>4. Cookies de terceros</h3>
             <p class={p}>
-              Al abrir el mapa, Google recibe tu dirección IP y puede instalar sus propias cookies.
+              Al abrir el mapa interactivo, Google recibe tu dirección IP y puede instalar sus propias cookies.
               Consulta la <a class={a} href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad de Google</a>.
             </p>
           </section>
@@ -306,7 +308,7 @@ const dlRow =
               Si eres consumidor, te asisten los derechos reconocidos en el Real Decreto Legislativo
               1/2007 (Ley General para la Defensa de los Consumidores y Usuarios) y la normativa
               catalana aplicable, que no se ven limitados por estos términos. Disponemos de hojas de
-              reclamaciones a tu disposición. También puedes escribirnos a {empresa.email} para
+              reclamaciones a tu disposición. También puedes escribirnos a {contacto} para
               resolver cualquier incidencia.
             </p>
 

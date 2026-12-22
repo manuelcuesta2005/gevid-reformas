@@ -20,7 +20,7 @@
   --bg: #1c1c1c;
   --deep: #141414;
   --fg: #ffffff;
-  --accent: #ef5f17;
+  --accent: #ff7a33;      /* algo más claro que la marca: contraste AA en texto */
   --inverse: #ffffff;
   --on-inverse: #1c1c1c;
   color-scheme: dark;

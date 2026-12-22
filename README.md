@@ -57,7 +57,7 @@ El cliente rellena el formulario y la empresa recibe la solicitud en su correo a
 <td valign="top">
 
 ### 🗂️ Proyectos con filtros
-Galería de trabajos realizados, filtrable por tipo de servicio (reformas, fachadas, andamios), con superficie, duración y año de cada obra.
+Galería de trabajos realizados, filtrable por tipo de obra (reformas, fachadas, tejados y andamios), con comparación del antes y el después.
 
 </td>
 </tr>
@@ -85,7 +85,7 @@ Título y descripción en cada página, datos estructurados de negocio local, si
 <td valign="top">
 
 ### 🍪 Privacidad cuidada
-Sin cookies analíticas ni publicitarias. Google Maps solo se carga si el visitante pide ver el mapa.
+Sin cookies analíticas ni publicitarias. El mapa de los locales es propio y Google Maps solo se carga si el visitante pide el mapa interactivo.
 
 </td>
 </tr>

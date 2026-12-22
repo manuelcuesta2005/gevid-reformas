@@ -1,7 +1,7 @@
 import type { ImageMetadata } from "astro";
 import imgReformas from "../assets/photo1.jpeg";
-import imgFachadas from "../assets/rehabilitacion3.jpeg";
-import imgAndamios from "../assets/andamios1.jpeg";
+import imgFachadas from "../assets/proyectos/industrial-despues.jpg";
+import imgAndamios from "../assets/proyectos/andamio-fachada.jpg";
 
 export interface Servicio {
   slug: string;

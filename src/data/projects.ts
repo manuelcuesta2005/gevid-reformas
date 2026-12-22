@@ -1,109 +1,148 @@
 import type { ImageMetadata } from "astro";
-import reforma1 from "../assets/reforma1.jpeg";
-import reforma2 from "../assets/reforma2.jpeg";
-import rehabilitacion3 from "../assets/rehabilitacion3.jpeg";
-import rehabilitacion5 from "../assets/rehabilitacion5.jpeg";
-import andamios1 from "../assets/andamios1.jpeg";
-import andamios2 from "../assets/andamios2.jpeg";
+import patioAntes from "../assets/proyectos/patio-antes.jpg";
+import patioDespues from "../assets/proyectos/patio-despues.jpg";
+import banoAntes from "../assets/proyectos/bano-antes.jpg";
+import banoDespues from "../assets/proyectos/bano-despues.jpg";
+import edificioAntes from "../assets/proyectos/edificio-antes.jpg";
+import edificioDespues from "../assets/proyectos/edificio-despues.jpg";
+import tejadoAntes from "../assets/proyectos/tejado-antes.jpg";
+import tejadoDespues from "../assets/proyectos/tejado-despues.jpg";
+import cocinaAntes from "../assets/proyectos/cocina-antes.jpg";
+import cocinaDespues from "../assets/proyectos/cocina-despues.jpg";
+import industrialAntes from "../assets/proyectos/industrial-antes.jpg";
+import industrialDespues from "../assets/proyectos/industrial-despues.jpg";
+import andamioCalle from "../assets/proyectos/andamio-calle.jpg";
+import andamioCalleDespues from "../assets/proyectos/andamio-calle-despues.jpg";
+import casaAntes from "../assets/proyectos/casa-antes.jpg";
+import casaDespues from "../assets/proyectos/casa-despues.jpg";
+import escaleraAntes from "../assets/proyectos/escalera-antes.jpg";
+import escaleraDespues from "../assets/proyectos/escalera-despues.jpg";
+import gornalAntes from "../assets/proyectos/gornal-antes.jpg";
+import gornalDespues from "../assets/proyectos/gornal-despues.jpg";
+import terrazaAntes from "../assets/proyectos/terraza-antes.jpg";
+import terrazaDespues from "../assets/proyectos/terraza-despues.jpg";
+import andamioPatio from "../assets/proyectos/andamio-patio.jpg";
 
-export type Categoria = "reformas" | "fachadas" | "andamios";
+export type Categoria = "reformas" | "fachadas" | "cubiertas" | "andamios";
 
-export interface Proyecto {
-  ref: string;
-  titulo: string;
-  categoria: Categoria;
-  ubicacion: string;
-  superficie: string;
-  plazo: string;
-  anio: number;
-  alcance: string;
+interface Foto {
   imagen: ImageMetadata;
   alt: string;
+}
+
+export interface Proyecto {
+  titulo: string;
+  categoria: Categoria;
+  alcance: string;
+  /** Foto del resultado */
+  foto: Foto;
+  /** Foto previa: si existe, la tarjeta muestra la comparación */
+  previa?: Foto & { etiqueta: "Antes" | "Durante" };
+  // Datos opcionales: rellénalos solo con información confirmada por el cliente
+  ubicacion?: string;
+  superficie?: string;
+  plazo?: string;
+  anio?: number;
 }
 
 export const etiquetas: Record<Categoria, string> = {
   reformas: "Reformas integrales",
   fachadas: "Fachadas",
+  cubiertas: "Tejados y terrazas",
   andamios: "Andamios",
 };
 
 export const proyectos: Proyecto[] = [
   {
-    ref: "GV-2025-014",
-    titulo: "Un interior abierto a la luz",
-    categoria: "reformas",
-    ubicacion: "Cornellà de Llobregat",
-    superficie: "95 m²",
-    plazo: "9 semanas",
-    anio: 2025,
-    alcance: "Redistribución, acabados y carpintería exterior",
-    imagen: reforma1,
-    alt: "Cocina en L reformada con muebles blancos, encimera gris oscuro, campana extractora, horno y ventana oscilobatiente de PVC",
-  },
-  {
-    ref: "GV-2025-009",
-    titulo: "La textura de una nueva fachada",
+    titulo: "De patio deteriorado a fachada luminosa",
     categoria: "fachadas",
-    ubicacion: "Barcelona",
-    superficie: "640 m²",
-    plazo: "14 semanas",
-    anio: 2025,
-    alcance: "Revestimiento y protección exterior",
-    imagen: rehabilitacion3,
-    alt: "Fachada de ladrillo visto con grandes ventanales de carpintería oscura y paños de pavés, reflejando el cielo",
+    alcance: "Reparación y pintura de la fachada interior de un edificio",
+    previa: { etiqueta: "Durante", imagen: patioAntes, alt: "Patio interior de fachada amarilla con andamios montados" },
+    foto: { imagen: patioDespues, alt: "El mismo patio con la fachada reparada y pintada de blanco" },
   },
   {
-    ref: "GV-2024-031",
-    titulo: "Geometría para trabajar en altura",
-    categoria: "andamios",
-    ubicacion: "L'Hospitalet",
-    superficie: "820 m²",
-    plazo: "3 días de montaje",
-    anio: 2024,
-    alcance: "Estructura homologada y accesos",
-    imagen: andamios1,
-    alt: "Andamio tubular de varias alturas montado sobre fachada de ladrillo y revestimiento claro en una calle urbana",
-  },
-  {
-    ref: "GV-2025-021",
     titulo: "Un baño renovado al detalle",
     categoria: "reformas",
-    ubicacion: "Sant Feliu de Llobregat",
-    superficie: "110 m²",
-    plazo: "12 semanas",
-    anio: 2025,
-    alcance: "Alicatado, sanitarios y plato de ducha",
-    imagen: reforma2,
-    alt: "Baño reformado con mueble de lavabo blanco, inodoro, plato de ducha, alicatado blanco y pared de gres con relieve gris",
+    alcance: "Alicatado, sanitarios, mueble de lavabo y plato de ducha",
+    previa: { etiqueta: "Antes", imagen: banoAntes, alt: "Baño antiguo con azulejo estampado y ducha elevada" },
+    foto: { imagen: banoDespues, alt: "Baño reformado con alicatado blanco y gris, inodoro nuevo y plato de ducha a ras" },
   },
   {
-    ref: "GV-2024-018",
-    titulo: "El cuidado del detalle exterior",
+    titulo: "Nueva imagen para un edificio de viviendas",
     categoria: "fachadas",
-    ubicacion: "Esplugues de Llobregat",
-    superficie: "310 m²",
-    plazo: "8 semanas",
-    anio: 2024,
-    alcance: "Encuentros y acabados exteriores",
-    imagen: rehabilitacion5,
-    alt: "Fachada blanca de patio interior con terrazas escalonadas, macetas con plantas y reja metálica en planta baja",
+    alcance: "Rehabilitación y pintura de la fachada principal",
+    previa: { etiqueta: "Antes", imagen: edificioAntes, alt: "Fachada ocre desgastada de un edificio de tres plantas" },
+    foto: { imagen: edificioDespues, alt: "El mismo edificio con la fachada pintada en gris y blanco" },
   },
   {
-    ref: "GV-2025-027",
-    titulo: "Una estructura al servicio de la obra",
+    titulo: "Un tejado nuevo, teja a teja",
+    categoria: "cubiertas",
+    alcance: "Sustitución de la cubierta de teja",
+    previa: { etiqueta: "Antes", imagen: tejadoAntes, alt: "Tejado antiguo con tejas envejecidas y piezas rotas" },
+    foto: { imagen: tejadoDespues, alt: "Tejado renovado con teja cerámica nueva" },
+  },
+  {
+    titulo: "Una cocina completa desde cero",
+    categoria: "reformas",
+    alcance: "Mobiliario, encimera, revestimientos y electrodomésticos",
+    previa: { etiqueta: "Antes", imagen: cocinaAntes, alt: "Cocina vacía durante la obra, con las paredes sin revestir" },
+    foto: { imagen: cocinaDespues, alt: "Cocina reformada en L con muebles blancos y encimera oscura" },
+  },
+  {
+    titulo: "Fachada industrial con grandes ventanales",
+    categoria: "fachadas",
+    alcance: "Cerramientos acristalados y acabado exterior",
+    previa: { etiqueta: "Durante", imagen: industrialAntes, alt: "Edificio industrial en obra, con andamios y sin cerramientos" },
+    foto: { imagen: industrialDespues, alt: "Edificio industrial terminado con grandes ventanales y fachada en azul oscuro" },
+  },
+  {
+    titulo: "Andamio para rehabilitar una fachada completa",
     categoria: "andamios",
-    ubicacion: "Sant Joan Despí",
-    superficie: "1.150 m²",
-    plazo: "4 días de montaje",
-    anio: 2025,
-    alcance: "Plataformas de trabajo y montaje",
-    imagen: andamios2,
-    alt: "Andamio multidireccional con plataformas de trabajo en patio interior de edificio de fachada amarilla con terrazas",
+    alcance: "Montaje en vía pública con paso protegido",
+    previa: { etiqueta: "Durante", imagen: andamioCalle, alt: "Andamio de varias alturas montado ante un edificio de viviendas" },
+    foto: { imagen: andamioCalleDespues, alt: "El mismo edificio terminado, ya sin andamio" },
+  },
+  {
+    titulo: "Una casa de pueblo con carácter",
+    categoria: "fachadas",
+    alcance: "Reparación, pintura y carpintería de entrada",
+    previa: { etiqueta: "Antes", imagen: casaAntes, alt: "Casa de dos plantas con la fachada deteriorada y manchas de humedad" },
+    foto: { imagen: casaDespues, alt: "La misma casa con la fachada pintada en malva y detalles crema" },
+  },
+  {
+    titulo: "Escalera comunitaria puesta al día",
+    categoria: "reformas",
+    alcance: "Pintura de paredes y barandilla",
+    previa: { etiqueta: "Antes", imagen: escaleraAntes, alt: "Escalera comunitaria con paredes y barandilla envejecidas" },
+    foto: { imagen: escaleraDespues, alt: "Escalera comunitaria recién pintada, con barandilla negra" },
+  },
+  {
+    titulo: "Fachada renovada en el Gornal",
+    categoria: "fachadas",
+    alcance: "Reparación y pintura de fachada y balcones",
+    previa: { etiqueta: "Antes", imagen: gornalAntes, alt: "Edificio con fachada amarilla deteriorada y balcones oxidados" },
+    foto: { imagen: gornalDespues, alt: "El mismo edificio con la fachada pintada en gris claro" },
+    ubicacion: "L'Hospitalet de Llobregat",
+  },
+  {
+    titulo: "Terraza impermeabilizada",
+    categoria: "cubiertas",
+    alcance: "Preparación de la superficie e impermeabilización",
+    previa: { etiqueta: "Antes", imagen: terrazaAntes, alt: "Terraza con baldosas agrietadas y suciedad" },
+    foto: { imagen: terrazaDespues, alt: "La misma terraza con impermeabilización continua de color rojo" },
+  },
+  {
+    titulo: "Acceso seguro en un patio interior",
+    categoria: "andamios",
+    alcance: "Plataformas de trabajo a varias alturas",
+    foto: { imagen: andamioPatio, alt: "Andamio con plataformas a varias alturas en un patio interior" },
   },
 ];
 
+// Servicio que queda elegido en el formulario al pulsar "Pedir un proyecto así"
 export const servicioPorCategoria: Record<Categoria, string> = {
-  reformas: "reformas-integrales",
-  fachadas: "rehabilitacion-de-fachadas",
-  andamios: "andamios",
+  reformas: "Reformas integrales",
+  fachadas: "Rehabilitación de fachadas",
+  cubiertas: "Otro",
+  andamios: "Alquiler y montaje de andamios",
 };
