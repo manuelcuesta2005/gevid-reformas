@@ -14,7 +14,7 @@
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-1c1c1c?style=flat-square&logo=cloudflare&logoColor=F38020)
 ![Resend](https://img.shields.io/badge/Resend-1c1c1c?style=flat-square&logo=resend&logoColor=white)
 
-<img src=".github/assets/showcase.svg" alt="La web de Gevid Reformas en ordenador y en móvil: inicio, servicios, detalle de servicios, proyectos con filtros y formulario de presupuesto" width="880" />
+<img src=".github/assets/showcase.svg" alt="La web de Gevid Reformas en ordenador y en móvil: inicio, servicios, detalle de servicios, proyectos con antes y después y formulario de presupuesto" width="880" />
 
 [✨ Qué incluye](#-qué-incluye) · [⚡ Rendimiento](#-rendimiento) · [📨 Formulario](#-el-formulario-de-presupuesto) · [🛠️ Tecnología](#️-tecnología) · [💼 ¿Quieres una web así?](#-quieres-una-web-así)
 
@@ -56,8 +56,8 @@ El cliente rellena el formulario y la empresa recibe la solicitud en su correo a
 </td>
 <td valign="top">
 
-### 🗂️ Proyectos con filtros
-Galería de trabajos realizados, filtrable por tipo de obra (reformas, fachadas, tejados y andamios), con comparación del antes y el después.
+### 🗂️ Antes y después
+Galería de 12 trabajos reales, filtrable por tipo de obra (reformas, fachadas, tejados y andamios), con comparación del resultado en casi todos.
 
 </td>
 </tr>
@@ -95,10 +95,10 @@ Sin cookies analíticas ni publicitarias. El mapa de los locales es propio y Goo
 
 ## ⚡ Rendimiento
 
-Medido con **Google Lighthouse** sobre la web en producción:
+Medido con **Google Lighthouse** sobre la página de inicio en producción (diciembre de 2026):
 
 <div align="center">
-<img src=".github/assets/scores.svg" alt="Lighthouse en escritorio: rendimiento 98, accesibilidad 97, buenas prácticas 96, SEO 92. En móvil: 91, 97, 96 y 92" width="880" />
+<img src=".github/assets/scores.svg" alt="Lighthouse en escritorio: 100 en rendimiento, accesibilidad, buenas prácticas y SEO. En móvil: 99, 100, 100 y 100" width="880" />
 </div>
 
 Una web rápida retiene más visitas y posiciona mejor en Google.
